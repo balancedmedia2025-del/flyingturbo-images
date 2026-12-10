@@ -6,7 +6,10 @@
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
 <b:include data='blog' name='all-head-content'/>
 <b:include data='blog' name='google-analytics'/>
-<b:if cond='data:view.isSingleItem and !data:blog.metaDescription'>
+<b:if cond='data:view.isHomepage'>
+<meta content='Flying Turbo: Malayalam aviation news – airlines, Kochi and Gulf flights, airports, aircraft, flight reviews and IAF updates.' name='description'/>
+<meta content='Flying Turbo: Malayalam aviation news – airlines, Kochi and Gulf flights, airports, aircraft, flight reviews and IAF updates.' property='og:description'/>
+<b:elseif cond='data:view.isSingleItem and data:view.description'/>
 <meta expr:content='data:view.description.escaped' name='description'/>
 <meta expr:content='data:view.description.escaped' property='og:description'/>
 </b:if>
@@ -25,9 +28,6 @@
 <meta expr:content='data:view.isSingleItem ? &quot;article&quot; : &quot;website&quot;' property='og:type'/>
 <meta expr:content='data:blog.canonicalUrl' property='og:url'/>
 <meta expr:content='data:view.isHomepage ? data:blog.title : data:blog.pageName' property='og:title'/>
-<b:if cond='data:blog.metaDescription'>
-<meta expr:content='data:blog.metaDescription' property='og:description'/>
-</b:if>
 <b:if cond='data:blog.postImageUrl'>
 <meta expr:content='data:blog.postImageUrl' property='og:image'/>
 <meta content='summary_large_image' name='twitter:card'/>

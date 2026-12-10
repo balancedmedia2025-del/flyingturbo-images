@@ -384,11 +384,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 <p>Aviation news, flight updates and reviews in Malayalam. A sister site of <a href='https://www.turbodriveindia.com/'>TurboDrive India</a>.</p></div>
 <div><span class='h'>Categories</span><ul class='en'><li><a href='/search/label/Airlines'>Airlines</a></li><li><a href='/search/label/Airports'>Airports</a></li><li><a href='/search/label/Routes'>Routes &amp; Fares</a></li><li><a href='/search/label/Aircraft'>Aircraft</a></li><li><a href='/search/label/Reviews'>Reviews</a></li><li><a href='/search/label/Defence'>Defence</a></li></ul></div>
 <div>
-<b:section id='footer-pages' maxwidgets='1' name='Footer pages' showaddelement='no'>
-<b:widget id='PageList1' locked='false' title='About' type='PageList' version='2' visible='true'>
-<b:includable id='main'><span class='h'><data:title/></span><ul class='en'><b:loop values='data:links' var='link'><li><a expr:href='data:link.href'><data:link.title/></a></li></b:loop></ul></b:includable>
-</b:widget>
-</b:section>
+<span class='h'>About</span><ul class='en'><li><a href='/p/about-us.html'>About Us</a></li><li><a href='/p/contact.html'>Contact</a></li><li><a href='/p/privacy-policy.html'>Privacy Policy</a></li><li><a href='/p/disclaimer.html'>Disclaimer</a></li><li><a href='/p/kochi-flight-status.html'>Kochi Flight Status</a></li></ul>
 </div>
 </div>
 <div class='copy'>© <span id='yr'>2026</span> Flying Turbo · flyingturbo.com</div>

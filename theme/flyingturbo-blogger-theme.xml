@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' expr:dir='data:blog.languageDirection' lang='ml' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta charset='UTF-8'/>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<b:include data='blog' name='all-head-content'/>
+<b:include data='blog' name='google-analytics'/>
+<b:if cond='data:view.isSingleItem and !data:blog.metaDescription'>
+<meta expr:content='data:view.description.escaped' name='description'/>
+<meta expr:content='data:view.description.escaped' property='og:description'/>
+</b:if>
+<link href='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/flyingturbo-logo-512.png' rel='apple-touch-icon'/>
+<b:if cond='data:view.isHomepage'>
+<title><data:blog.title/> | Aviation news, flight updates and reviews in Malayalam</title>
+<b:elseif cond='data:view.isSingleItem'/>
+<title><data:blog.pageName/> | <data:blog.title/></title>
+<b:elseif cond='data:view.isLabelSearch'/>
+<title><data:blog.pageName/> news | <data:blog.title/></title>
+<b:else/>
+<title><data:blog.pageTitle/></title>
+</b:if>
+<meta content='#1e88e5' name='theme-color'/>
+<meta content='Flying Turbo' property='og:site_name'/>
+<meta expr:content='data:view.isSingleItem ? &quot;article&quot; : &quot;website&quot;' property='og:type'/>
+<meta expr:content='data:blog.canonicalUrl' property='og:url'/>
+<meta expr:content='data:view.isHomepage ? data:blog.title : data:blog.pageName' property='og:title'/>
+<b:if cond='data:blog.metaDescription'>
+<meta expr:content='data:blog.metaDescription' property='og:description'/>
+</b:if>
+<b:if cond='data:blog.postImageUrl'>
+<meta expr:content='data:blog.postImageUrl' property='og:image'/>
+<meta content='summary_large_image' name='twitter:card'/>
+</b:if>
+<b:if cond='data:view.isHomepage'>
+<script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"Flying Turbo","url":"https://www.flyingturbo.com/","inLanguage":"ml","potentialAction":{"@type":"SearchAction","target":"https://www.flyingturbo.com/search?q={q}","query-input":"required name=q"}}</script>
+</b:if>
+<link href='https://fonts.googleapis.com' rel='preconnect'/>
+<link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+<link href='https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&amp;family=Noto+Sans+Malayalam:wght@400;600;700&amp;display=swap' rel='stylesheet'/>
+<b:skin version='1.0.0'><![CDATA[
+/* Flying Turbo theme · flyingturbo.com
+   Colours: sky #1e88e5, deep sky #1565c0, night #0a1a2f, turbo orange #ff6b1a */
+:root{--sky:#1e88e5;--sky2:#1565c0;--night:#0a1a2f;--turbo:#ff6b1a;--ice:#e3f0ff;--line:#d6e4f5;--muted:#5a6b80;--en:'Outfit',system-ui,sans-serif;--ml:'Noto Sans Malayalam','Outfit',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--night);font:16px/1.65 var(--ml);overflow-x:hidden}
+a{color:var(--night);text-decoration:none}a:hover{color:var(--sky2)}
+img{max-width:100%;height:auto}
+h1,h2,h3{margin:0;line-height:1.35}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.en{font-family:var(--en)}
+/* top bar */
+.topbar{background:var(--night);color:#cfe3ff;font:13px var(--en)}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
+.topbar a{color:#cfe3ff}.topbar .soc{display:flex;gap:16px;flex-wrap:wrap}
+/* header */
+.site-header{background:var(--sky);color:#fff}
+.site-header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:20px}
+.logo{display:flex;align-items:center;gap:14px;color:#fff}.logo:hover{color:#fff}
+.logo-name{font:italic 800 34px/1 var(--en);letter-spacing:-.5px;display:block}
+.logo-name b{color:var(--night)}
+.logo-tag{font:14px var(--en);color:#e3f0ff;display:block;margin-top:5px}
+.hsearch{display:flex;gap:10px;flex-wrap:wrap}
+.hsearch input{width:260px;max-width:62vw;height:44px;border:0;border-radius:10px;padding:0 14px;font:16px var(--en)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--turbo);color:#fff;font:700 15px var(--en);cursor:pointer}
+.btn:hover{background:#e85a0c;color:#fff}
+.menu{background:var(--sky2)}
+.menu .wrap{display:flex;gap:0 2px;overflow-x:auto;scrollbar-width:none}
+.menu a{flex:none;color:#fff;padding:13px 12px;font:500 15px var(--en);border-bottom:3px solid transparent}
+.site-header .menu .wrap{flex-wrap:nowrap;justify-content:flex-start;padding-top:0;padding-bottom:0;gap:0 2px}
+.menu a:hover,.menu a.on{border-bottom-color:var(--turbo);color:#fff}
+/* latest bar */
+.latest{background:#fff3eb;border-bottom:1px solid #ffd9c2}
+.latest .wrap{display:flex;gap:14px;align-items:center;padding-top:10px;padding-bottom:10px;overflow:hidden}
+.latest .tag{flex:none;background:var(--turbo);color:#fff;font:700 13px var(--en);padding:4px 10px;border-radius:6px}
+.latest .items{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.latest .items a{margin-right:26px}
+/* layout */
+.main{display:flex;flex-wrap:wrap;gap:28px;padding-top:28px;padding-bottom:44px}
+.content{flex:999 1 620px}
+.sidebar{flex:1 1 300px;display:flex;flex-direction:column;gap:22px}
+.sec-title{font:700 24px var(--en);display:flex;align-items:center;gap:10px;margin:0 0 16px}
+.sec-title:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--turbo)}
+/* post list */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px 20px}
+.card{display:flex;flex-direction:column;gap:9px}
+.card .thumb{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--ice)}
+.card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.card .thumb.empty{display:flex;align-items:center;justify-content:center}
+.card .thumb.empty svg{width:64px;opacity:.6}
+.kicker{font:700 12px var(--en);color:var(--sky2);text-transform:uppercase}
+.card h2,.card h3{font-size:18px;font-weight:600;line-height:1.45}
+.meta{font:13px var(--en);color:var(--muted)}
+.is-home .grid .card:first-child{grid-column:1/-1;background:var(--night);border-radius:16px;overflow:hidden;gap:0}
+.is-home .grid .card:first-child .thumb{border-radius:0;aspect-ratio:2/1}
+.is-home .grid .card:first-child .txt{padding:20px 24px 24px;display:flex;flex-direction:column;gap:10px}
+.is-home .grid .card:first-child h2{font-size:30px;font-weight:700;line-height:1.3}
+.is-home .grid .card:first-child a,.is-home .grid .card:first-child .kicker{color:#fff}
+.is-home .grid .card:first-child .meta{color:#9fb6d1}
+.card .txt{display:flex;flex-direction:column;gap:8px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
+.pager a{background:var(--ice);color:var(--sky2);padding:12px 18px;border-radius:10px;font:700 15px var(--en)}
+/* home sections */
+.band{background:var(--ice);border-radius:16px;padding:22px;margin-top:30px}
+.band .grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.mini{background:#fff;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.mini h3{font-size:17px;font-weight:600;line-height:1.45}
+.plain{margin-top:30px}
+/* article */
+.post{max-width:780px}
+.crumb{font:13px var(--en);color:var(--muted);margin-bottom:10px}.crumb a{color:var(--sky2)}
+.post h1{font-size:clamp(26px,4vw,36px);font-weight:700;line-height:1.3}
+.post .meta{margin:12px 0 20px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.post-body{font-size:18px;line-height:1.85}
+.post-body h2{font-size:23px;margin:28px 0 10px}
+.post-body h3{font-size:20px;margin:22px 0 8px}
+.post-body img{border-radius:12px}
+.post-body table{border-collapse:collapse;width:100%;font-size:16px;margin:18px 0;display:block;overflow-x:auto}
+.post-body th,.post-body td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.post-body th{background:var(--ice)}
+.post-body blockquote{margin:20px 0;padding:14px 18px;background:var(--ice);border-radius:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.tags a{background:var(--ice);color:var(--sky2);padding:6px 12px;border-radius:999px;font:500 14px var(--en)}
+.share{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 26px}
+.share a{padding:10px 16px;border-radius:10px;font:700 14px var(--en);color:#fff}
+.share .wa{background:#1a8d48}.share .fb{background:#1565c0}.share .x{background:var(--night)}
+/* sidebar boxes */
+.box{border:1px solid var(--line);border-radius:16px;padding:20px}
+.box h2,.box .title{font:700 20px var(--en);margin:0 0 12px}
+.dark{background:var(--night);color:#fff;border:0}
+.dark label{font:13px var(--en);color:#cfe3ff;display:block;margin-bottom:6px}
+.dark input{width:100%;height:44px;border:0;border-radius:10px;padding:0 12px;font:16px var(--en);text-transform:uppercase}
+.dark .btn{width:100%;margin-top:10px}
+.dark small{display:block;margin-top:10px;font:12px var(--en);color:#9fb6d1}
+.cok .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#132a47;padding:4px;border-radius:12px;margin-bottom:12px}
+.cok .tab{min-height:44px;border:0;border-radius:9px;background:transparent;color:#cfe3ff;font:700 14px var(--en);cursor:pointer}
+.cok .tab.on{background:var(--sky);color:#fff}
+.cok .pane p{margin:0 0 10px;font:14px/1.5 var(--en);color:#cfe3ff}
+.cok .go{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cok .go a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#fff;color:var(--night);font:700 14px var(--en)}
+.cok .go a:hover{background:#ffd166}
+.cok .live{margin-top:14px}
+.cok .lt{display:flex;align-items:center;gap:8px;font:700 14px var(--en);margin-bottom:8px}
+.cok .dot{width:9px;height:9px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 4px #2ecc7133}
+.cok .seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#132a47;padding:3px;border-radius:10px;margin-bottom:8px}
+.cok .seg2 button{min-height:40px;border:0;border-radius:8px;background:transparent;color:#cfe3ff;font:700 13px var(--en);cursor:pointer}
+.cok .seg2 button.on{background:#fff;color:var(--night)}
+.cok #cokframe{display:block;width:100%;height:420px;border:0;border-radius:10px;background:#fff}
+.cok form{margin-top:16px;padding-top:14px;border-top:1px solid #1f3352}
+.wa-btn{background:#1a8d48!important}.wa-btn:hover{background:#13703a!important}
+.orange{background:var(--turbo);color:#fff;border:0}
+.orange p{margin:0 0 12px;font-size:15px}
+.orange .links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.orange .links a{background:#fff;color:var(--night);text-align:center;padding:11px 6px;border-radius:10px;font:700 14px var(--en)}
+.pop ol{list-style:none;margin:0;padding:0;counter-reset:n;display:flex;flex-direction:column;gap:14px}
+.pop li{counter-increment:n;display:flex;gap:12px;font-size:15px;line-height:1.5}
+.pop li:before{content:counter(n);font:800 26px/1 var(--en);color:var(--sky)}
+.ad{text-align:center;overflow:hidden}
+/* logo */
+.logo-img{display:block;width:56px;height:56px;border-radius:50%;box-shadow:0 2px 8px #0003}
+/* photo captions kept out of the text Google reads */
+.post-body figure{margin:18px 0}
+.post-body figure img{display:block;width:100%}
+.post-body figure[data-cap]::after{content:attr(data-cap);display:block;font:13px var(--en);color:var(--muted);margin-top:6px}
+.post-body figcaption{font:13px var(--en);color:var(--muted);margin-top:6px}
+/* byline + author box */
+.byline a{color:var(--sky2);font-weight:600}
+.author-box{display:flex;gap:16px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:14px;margin:24px 0;background:#f7faff}
+.author-pic{flex:0 0 64px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:#fff;font:800 22px var(--en);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--turbo)}
+.author-lbl{display:block;font:12px var(--en);color:var(--muted)}
+.author-name{display:block;font:700 19px var(--en);margin:2px 0}.author-name a{color:var(--night)}
+.author-role{display:block;font:600 13px var(--en);color:var(--turbo)}
+.author-about{margin:8px 0 0;font:15px/1.6 var(--en);color:#3b4a5e}
+/* comments: hide Blogger's B icon and profile images */
+.comments{margin:26px 0;font:15px var(--en)}
+.comments h3,.comments h4{font:700 20px var(--en)}
+.comments .avatar-image-container,.comments .avatar-image-container img,.comments img[src*='blogblog'],.comments img[src*='blogger_logo']{display:none!important}
+.comments .comment-block,.comments .comment-content{margin-left:0!important}
+.comments .comment{border-bottom:1px solid var(--line);padding:12px 0;list-style:none}
+.comments .comment-actions a,.comments .comment-reply{color:var(--sky2)}
+/* footer */
+.site-footer{background:var(--night);color:#cfe3ff;font-size:14px}
+.site-footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding-top:36px;padding-bottom:30px}
+.site-footer a{color:#cfe3ff}.site-footer a:hover{color:#fff}
+.site-footer .h{color:#fff;font:700 15px var(--en);display:block;margin-bottom:8px}
+.site-footer ul{list-style:none;margin:0;padding:0;line-height:2}
+.copy{border-top:1px solid #1f3352;padding:14px 20px;text-align:center;font:13px var(--en)}
+.section,.widget{margin:0}
+@media (max-width:600px){.logo-name{font-size:27px}.is-home .grid .card:first-child h2{font-size:23px}.post-body{font-size:17px}.hsearch input{width:100%;max-width:none;flex:1}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+]]></b:skin>
+</head>
+<body expr:class='data:view.isHomepage ? &quot;is-home&quot; : &quot;&quot;'>
+
+<div class='topbar'><div class='wrap'>
+<span id='today'>Flying Turbo</span>
+<span class='soc'><a href='#' id='l-yt' rel='noopener' target='_blank'>YouTube</a><a href='#' id='l-ig' rel='noopener' target='_blank'>Instagram</a><a href='#' id='l-fb' rel='noopener' target='_blank'>Facebook</a><a href='https://www.turbodriveindia.com/' rel='noopener' target='_blank'>TurboDrive India</a></span>
+</div></div>
+
+<header class='site-header'>
+<div class='wrap'>
+<a class='logo' expr:href='data:blog.homepageUrl' title='Flying Turbo home'>
+<img alt='' class='logo-img' height='56' src='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/flyingturbo-logo-96.png' width='56'/>
+<span><span class='logo-name'>FLYING <b>TURBO</b></span><span class='logo-tag'>Aviation news, flight updates and reviews</span></span>
+</a>
+<form action='/search' class='hsearch' method='get' role='search'>
+<label for='hq' style='position:absolute;left:-9999px'>Search</label>
+<input id='hq' name='q' placeholder='Search flights, airlines, airports…' type='search'/>
+<a class='btn' href='#follow'>Follow</a>
+</form>
+</div>
+<nav aria-label='Main menu' class='menu'><div class='wrap'>
+<a expr:href='data:blog.homepageUrl'>Home</a>
+<a href='/search/label/News'>News</a>
+<a href='/search/label/Airlines'>Airlines</a>
+<a href='/search/label/Airports'>Airports</a>
+<a href='/search/label/Routes'>Routes &amp; Fares</a>
+<a href='/search/label/Aircraft'>Aircraft</a>
+<a href='/search/label/Reviews'>Reviews</a>
+<a href='/search/label/Defence'>Defence</a>
+<a href='/search/label/Air%20Shows'>Air Shows</a>
+<a href='/p/kochi-flight-status.html'>Kochi Flights</a>
+<a href='/search/label/Videos'>Videos</a>
+</div></nav>
+</header>
+
+<div class='latest'><div class='wrap'><span class='tag'>LATEST</span><span class='items' id='latest-items'>Loading…</span></div></div>
+
+<div class='wrap'>
+<b:section class='topad' id='topad' maxwidgets='1' name='Top Ad' showaddelement='yes'>
+<b:widget id='HTML1' locked='false' title='Top Ad' type='HTML' version='2' visible='true'>
+<b:widget-settings><b:widget-setting name='content'/></b:widget-settings>
+<b:includable id='main'><b:if cond='data:content'><div class='ad' style='margin-top:20px'><data:content/></div></b:if></b:includable>
+</b:widget>
+</b:section>
+</div>
+
+<div class='wrap main'>
+<main class='content'>
+<b:section id='main' name='Posts' showaddelement='no'>
+<b:widget id='Blog1' locked='true' title='Posts' type='Blog' version='2' visible='true'>
+<b:widget-settings>
+<b:widget-setting name='showDateHeader'>false</b:widget-setting>
+<b:widget-setting name='commentLabel'>Comments</b:widget-setting>
+<b:widget-setting name='style.textcolor'>#0a1a2f</b:widget-setting>
+<b:widget-setting name='showShareButtons'>false</b:widget-setting>
+<b:widget-setting name='authorLabel'>By</b:widget-setting>
+<b:widget-setting name='showLocation'>false</b:widget-setting>
+<b:widget-setting name='showTimestamp'>true</b:widget-setting>
+<b:widget-setting name='postsPerAd'>1</b:widget-setting>
+<b:widget-setting name='showBacklinks'>false</b:widget-setting>
+<b:widget-setting name='style.urlcolor'>#1565c0</b:widget-setting>
+<b:widget-setting name='showInlineAds'>false</b:widget-setting>
+<b:widget-setting name='showReactions'>false</b:widget-setting>
+</b:widget-settings>
+<b:includable id='main'>
+<b:if cond='data:view.isSingleItem'>
+<b:loop values='data:posts' var='post'>
+<article class='post'>
+<div class='crumb'><a expr:href='data:blog.homepageUrl'>Home</a><b:if cond='data:post.labels'> › <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a></b:if></div>
+<h1><data:post.title/></h1>
+<b:if cond='data:view.isPost'>
+<div class='meta byline'><span>By <a href='/p/about-us.html' rel='author'>Kevin Abraham Thomas</a></span><span><data:post.date/></span><span id='readtime'/></div>
+</b:if>
+<div class='post-body' id='post-body'><data:post.body/></div>
+<b:if cond='data:view.isPost'>
+<div class='share'>
+<a class='wa' expr:href='&quot;https://wa.me/?text=&quot; + data:post.url.canonical' rel='noopener' target='_blank'>WhatsApp</a>
+<a class='fb' expr:href='&quot;https://www.facebook.com/sharer/sharer.php?u=&quot; + data:post.url.canonical' rel='noopener' target='_blank'>Facebook</a>
+<a class='x' expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url.canonical' rel='noopener' target='_blank'>X</a>
+</div>
+<div class='author-box'>
+<span aria-hidden='true' class='author-pic'>KT</span>
+<div><span class='author-lbl'>Written by</span><strong class='author-name'><a href='/p/about-us.html' rel='author'>Kevin Abraham Thomas</a></strong><span class='author-role'>Founder &amp; Editor, Flying Turbo</span>
+<p class='author-about'>Kevin covers airlines, airports and aviation news for Malayali travellers in Kerala and the Gulf. Flight updates, route news and reviews, written in Malayalam.</p></div>
+</div>
+<b:if cond='data:post.labels'><div class='tags'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop></div></b:if>
+<div class='comments'><b:include data='post' name='commentPicker'/></div>
+<script type='application/ld+json'>{"@context":"https://schema.org","@type":"NewsArticle","headline":"<data:post.title.jsonEscaped/>","datePublished":"<data:post.date.iso8601.jsonEscaped/>","dateModified":"<data:post.lastUpdated.iso8601.jsonEscaped/>","mainEntityOfPage":"<data:post.url.canonical.jsonEscaped/>","inLanguage":"ml","description":"<data:view.description.jsonEscaped/>","author":{"@type":"Person","name":"Kevin Abraham Thomas","url":"https://www.flyingturbo.com/p/about-us.html","jobTitle":"Founder and Editor"},"publisher":{"@type":"NewsMediaOrganization","name":"Flying Turbo","url":"https://www.flyingturbo.com/","logo":{"@type":"ImageObject","url":"https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/flyingturbo-logo-square.png","width":512,"height":512}}<b:if cond='data:post.featuredImage'>,"image":["<data:post.featuredImage.jsonEscaped/>"]</b:if>}</script>
+</b:if>
+</article>
+</b:loop>
+<b:else/>
+<b:if cond='data:view.isLabelSearch'><h1 class='sec-title'><data:view.search.label/></h1>
+<b:elseif cond='data:view.isSearch'/><h1 class='sec-title'>Search results</h1>
+<b:elseif cond='data:view.isHomepage'/><h1 style='position:absolute;left:-9999px'>Flying Turbo: aviation news in Malayalam</h1>
+</b:if>
+<div class='grid'>
+<b:loop values='data:posts' var='post'>
+<div class='card'>
+<a class='thumb' expr:aria-label='data:post.title' expr:href='data:post.url'>
+<b:if cond='data:post.featuredImage'>
+<img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 800, &quot;16:10&quot;)' loading='lazy'/>
+</b:if>
+</a>
+<div class='txt'>
+<b:if cond='data:post.labels'><span class='kicker'><data:post.labels.first.name/></span></b:if>
+<h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+<span class='meta'><data:post.date/></span>
+</div>
+</div>
+</b:loop>
+</div>
+<div class='pager'>
+<b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>← Newer</a><b:else/><span/></b:if>
+<b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Older →</a></b:if>
+</div>
+<b:if cond='data:view.isHomepage'>
+<section class='band'><h2 class='sec-title'>Flight reviews</h2><div class='grid' data-label='Reviews' data-style='mini'/></section>
+<section class='plain'><h2 class='sec-title'>Defence &amp; air shows</h2><div class='grid' data-label='Defence' data-style='card'/></section>
+</b:if>
+</b:if>
+</b:includable>
+</b:widget>
+</b:section>
+
+<b:if cond='data:view.isPost'>
+<b:section id='inarticle' maxwidgets='1' name='In-article Ad' showaddelement='yes'>
+<b:widget id='HTML3' locked='false' title='In-article Ad' type='HTML' version='2' visible='true'>
+<b:widget-settings><b:widget-setting name='content'/></b:widget-settings>
+<b:includable id='main'><b:if cond='data:content'><div class='ad' style='margin:10px 0 20px'><data:content/></div></b:if></b:includable>
+</b:widget>
+</b:section>
+</b:if>
+</main>
+
+<aside class='sidebar'>
+<div class='box dark cok' id='cok'>
+<div class='title'>Kochi Airport flight status</div>
+<div aria-label='Flight type' class='tabs' role='tablist'>
+<button aria-selected='true' class='tab on' data-t='dom' role='tab' type='button'>Domestic · T1</button>
+<button aria-selected='false' class='tab' data-t='intl' role='tab' type='button'>International · T3</button>
+</div>
+<div class='pane' data-p='dom'>
+<p>Bengaluru, Delhi, Mumbai, Chennai, Hyderabad and other Indian cities. Domestic flights use Terminal 1.</p>
+<div class='go'><a href='/p/kochi-flight-status.html'>Departures</a><a href='/p/kochi-flight-status.html#arrivals'>Arrivals</a></div>
+</div>
+<div class='pane' data-p='intl' hidden='hidden'>
+<p>Dubai, Abu Dhabi, Sharjah, Doha, Muscat, Riyadh, Singapore and more. International flights use Terminal 3.</p>
+<div class='go'><a href='/p/kochi-flight-status.html'>Departures</a><a href='/p/kochi-flight-status.html#arrivals'>Arrivals</a></div>
+</div>
+<div class='live'><div class='lt'><span class='dot'/>Live now at Kochi</div>
+<div class='seg2'><button class='on' data-w='departures' type='button'>Departures</button><button data-w='arrivals' type='button'>Arrivals</button></div>
+<iframe id='cokframe' loading='lazy' src='https://www.avionio.com/widget/en/cok/departures?style=3' title='Kochi Airport live flights'/>
+<small class='tip'>Live data: <a href='https://www.avionio.com/' rel='noopener' style='color:#ffd166' target='_blank'>Avionio</a> · updates automatically</small></div>
+<form id='track'>
+<label for='fno'>Check one flight: enter the flight number</label>
+<input autocomplete='off' id='fno' maxlength='8' placeholder='IX435 or EK531'/>
+<button class='btn' type='submit'>Show live status</button>
+<button class='btn wa-btn' id='fsend' type='button'>Send to family on WhatsApp</button>
+</form>
+<small>Live status opens on Flightradar24. Always confirm with your airline. <a href='/p/kochi-flight-status.html' style='color:#ffd166'>More Kochi flight info →</a></small>
+</div>
+
+<div class='box orange' id='follow'>
+<div class='title'>Get flight updates</div>
+<p>പുതിയ റൂട്ടുകൾ, നിരക്ക് ഓഫറുകൾ, വിമാന വാർത്തകൾ: നിങ്ങളുടെ ഫോണിൽ.</p>
+<div class='links'><a href='#' id='f-wa' rel='noopener' target='_blank'>WhatsApp</a><a href='#' id='f-yt' rel='noopener' target='_blank'>YouTube</a><a href='#' id='f-ig' rel='noopener' target='_blank'>Instagram</a><a href='#' id='f-fb' rel='noopener' target='_blank'>Facebook</a></div>
+</div>
+
+<b:section id='sidebar' name='Sidebar' showaddelement='yes'>
+<b:widget id='PopularPosts1' locked='false' title='Most read' type='PopularPosts' version='2' visible='true'>
+<b:widget-settings>
+<b:widget-setting name='numItemsToShow'>5</b:widget-setting>
+<b:widget-setting name='showThumbnails'>false</b:widget-setting>
+<b:widget-setting name='showSnippets'>false</b:widget-setting>
+<b:widget-setting name='timeRange'>LAST_WEEK</b:widget-setting>
+</b:widget-settings>
+<b:includable id='main'>
+<div class='box pop'><h2><data:title/></h2><ol><b:loop values='data:posts' var='post'><li><a expr:href='data:post.url'><data:post.title/></a></li></b:loop></ol></div>
+</b:includable>
+</b:widget>
+<b:widget id='HTML2' locked='false' title='Sidebar Ad' type='HTML' version='2' visible='true'>
+<b:widget-settings><b:widget-setting name='content'/></b:widget-settings>
+<b:includable id='main'><b:if cond='data:content'><div class='ad'><data:content/></div></b:if></b:includable>
+</b:widget>
+</b:section>
+</aside>
+</div>
+
+<footer class='site-footer'>
+<div class='wrap cols'>
+<div><span style='display:flex;align-items:center;gap:10px'><img alt='' height='40' loading='lazy' src='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/flyingturbo-logo-96.png' width='40'/><span class='logo-name' style='font-size:24px;color:#fff'>FLYING <b style='color:#ff6b1a'>TURBO</b></span></span>
+<p>Aviation news, flight updates and reviews in Malayalam. A sister site of <a href='https://www.turbodriveindia.com/'>TurboDrive India</a>.</p></div>
+<div><span class='h'>Categories</span><ul class='en'><li><a href='/search/label/Airlines'>Airlines</a></li><li><a href='/search/label/Airports'>Airports</a></li><li><a href='/search/label/Routes'>Routes &amp; Fares</a></li><li><a href='/search/label/Aircraft'>Aircraft</a></li><li><a href='/search/label/Reviews'>Reviews</a></li><li><a href='/search/label/Defence'>Defence</a></li></ul></div>
+<div>
+<b:section id='footer-pages' maxwidgets='1' name='Footer pages' showaddelement='no'>
+<b:widget id='PageList1' locked='false' title='About' type='PageList' version='2' visible='true'>
+<b:includable id='main'><span class='h'><data:title/></span><ul class='en'><b:loop values='data:links' var='link'><li><a expr:href='data:link.href'><data:link.title/></a></li></b:loop></ul></b:includable>
+</b:widget>
+</b:section>
+</div>
+</div>
+<div class='copy'>© <span id='yr'>2026</span> Flying Turbo · flyingturbo.com</div>
+</footer>
+
+<script>//<![CDATA[
+(function(){
+  /* ===== YOUR LINKS: replace each '' with your real link ===== */
+  var LINKS = {
+    whatsapp: '',   /* your WhatsApp channel link */
+    youtube:  '',   /* https://www.youtube.com/@flyingturbo */
+    instagram:'',   /* https://www.instagram.com/flyingturbo */
+    facebook: ''    /* https://www.facebook.com/flyingturbo */
+  };
+  /* ============================================================ */
+  function $(id){return document.getElementById(id);}
+  function setLink(ids,url){ids.forEach(function(id){var a=$(id);if(!a)return;if(url){a.href=url;}else{a.style.display='none';}});}
+  setLink(['l-yt','f-yt'],LINKS.youtube);setLink(['l-ig','f-ig'],LINKS.instagram);
+  setLink(['l-fb','f-fb'],LINKS.facebook);setLink(['f-wa'],LINKS.whatsapp);
+
+  var d=new Date();
+  if($('today'))$('today').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  if($('yr'))$('yr').textContent=d.getFullYear();
+
+  var path=location.pathname;
+  document.querySelectorAll('.menu a').forEach(function(a){var h=a.getAttribute('href');if(h&&h.length>1&&path.indexOf(h)===0)a.classList.add('on');});
+
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function link(e){for(var i=0;i<e.link.length;i++){if(e.link[i].rel==='alternate')return e.link[i].href;}return '#';}
+  function feed(label,n,cb){
+    var u='/feeds/posts/summary'+(label?'/-/'+encodeURIComponent(label):'')+'?alt=json&max-results='+n;
+    fetch(u).then(function(r){return r.json();}).then(function(j){cb((j.feed&&j.feed.entry)||[]);}).catch(function(){cb([]);});
+  }
+  /* LATEST bar */
+  feed('',6,function(es){
+    var box=$('latest-items');if(!box)return;
+    box.innerHTML=es.length?es.map(function(e){return '<a href="'+esc(link(e))+'">'+esc(e.title.$t)+'</a>';}).join(''):'Welcome to Flying Turbo';
+  });
+  /* homepage label sections */
+  document.querySelectorAll('[data-label]').forEach(function(g){
+    feed(g.getAttribute('data-label'),3,function(es){
+      if(!es.length){g.closest('section').style.display='none';return;}
+      var mini=g.getAttribute('data-style')==='mini';
+      g.innerHTML=es.map(function(e){
+        var t=esc(e.title.$t),u=esc(link(e));
+        if(mini)return '<a class="mini" href="'+u+'"><h3>'+t+'</h3><span class="meta">Read review →</span></a>';
+        var img=e.media$thumbnail?e.media$thumbnail.url.replace(/\/s\d+(-c)?\//,'/w600-h375-c/').replace(/=s\d+(-c)?$/,'=w600-h375-c'):'';
+        return '<div class="card"><a class="thumb" href="'+u+'">'+(img?'<img loading="lazy" alt="" src="'+esc(img)+'"/>':'')+'</a><div class="txt"><h3><a href="'+u+'">'+t+'</a></h3></div></div>';
+      }).join('');
+    });
+  });
+  /* reading time on articles */
+  var body=$('post-body'),rt=$('readtime');
+  if(body&&rt){var w=(body.textContent||'').trim().split(/\s+/).length;rt.textContent=Math.max(1,Math.round(w/180))+' min read';}
+  /* Kochi status tabs */
+  document.querySelectorAll('.cok .tab').forEach(function(b){b.addEventListener('click',function(){
+    var t=b.getAttribute('data-t');
+    document.querySelectorAll('.cok .tab').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on?'true':'false');});
+    document.querySelectorAll('.cok .pane').forEach(function(p){p.hidden=p.getAttribute('data-p')!==t;});
+  });});
+  /* live board in the sidebar */
+  document.querySelectorAll('.cok .seg2 button').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.cok .seg2 button').forEach(function(x){x.classList.toggle('on',x===b);});
+    var f=$('cokframe');if(f)f.src='https://www.avionio.com/widget/en/cok/'+b.getAttribute('data-w')+'?style=3';
+  });});
+  /* track a flight */
+  var tf=$('track');
+  function fnum(){var f=($('fno').value||'').replace(/\s+/g,'').toUpperCase();if(!/^[A-Z0-9]{2,8}$/.test(f)){$('fno').focus();return '';}return f;}
+  if(tf)tf.addEventListener('submit',function(ev){ev.preventDefault();var f=fnum();if(f)window.open('https://www.flightradar24.com/data/flights/'+f.toLowerCase(),'_blank','noopener');});
+  if($('fsend'))$('fsend').addEventListener('click',function(){var f=fnum();if(!f)return;
+    var msg='✈️ Track my flight '+f+' live: https://www.flightradar24.com/data/flights/'+f.toLowerCase()+'\nKochi Airport live board: '+location.origin+'/p/kochi-flight-status.html\n(via Flying Turbo)';
+    window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');});
+})();
+//]]></script>
+</body>
+</html>

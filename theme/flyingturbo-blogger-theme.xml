@@ -13,7 +13,7 @@
 <meta expr:content='data:view.description.escaped' name='description'/>
 <meta expr:content='data:view.description.escaped' property='og:description'/>
 </b:if>
-<link href='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/favicon.png' rel='icon' sizes='96x96' type='image/png'/>
+<link href='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/flyingturbo-favicon.png' rel='icon' type='image/png'/>
 <link href='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/flyingturbo-logo-512.png' rel='icon' sizes='512x512' type='image/png'/>
 <link href='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/flyingturbo-logo-512.png' rel='apple-touch-icon'/>
 <b:if cond='data:view.isHomepage'>

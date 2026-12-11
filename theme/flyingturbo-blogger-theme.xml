@@ -220,6 +220,14 @@ h1,h2,h3{margin:0;line-height:1.35}
 .gta table{width:100%;border-collapse:collapse;margin-top:6px;font:12px var(--en);color:#cfe3ff}
 .gta td{padding:3px 0}.gta td+td{text-align:right;color:#fff;white-space:nowrap;padding-left:8px}
 .gta em{font-style:normal;color:#5ee39a}
+.kb-cx{display:flex;align-items:center;gap:8px;background:rgba(255,99,99,.12);border:1px solid rgba(255,99,99,.35);border-radius:8px;padding:5px 8px;margin:-4px 0 10px;overflow:hidden}
+.kb-cx-l{flex:none;font:700 10px var(--en);letter-spacing:.6px;text-transform:uppercase;color:#0a1a30;background:#ff8a8a;padding:2px 6px;border-radius:4px}
+.kb-cx-in{flex:1;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.kb-cx-t{display:inline-block;font:600 12px var(--en);color:#ffb3b3}
+.kb-cx-t.run{animation:ticker var(--dur,40s) linear infinite}
+.kb-cx-in:hover .kb-cx-t{animation-play-state:paused}
+.kb-cx-t span{margin-right:28px}
+.kb-cx.none{background:rgba(46,204,113,.1);border-color:rgba(46,204,113,.3)}.kb-cx.none .kb-cx-l{background:#5ee39a}.kb-cx.none .kb-cx-t{color:#9fe6bf}
 .kb-list{position:relative;max-height:430px;overflow-y:auto;border-radius:10px;background:#0f2440}
 .kb-row{display:grid;grid-template-columns:42px 1fr auto;gap:1px 8px;padding:8px 10px;border-bottom:1px solid #1d3557;align-items:center}
 .kb-row:last-child{border-bottom:0}
@@ -274,7 +282,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 .copy{border-top:1px solid #1f3352;padding:14px 20px;text-align:center;font:13px var(--en)}
 .section,.widget{margin:0}
 @media (max-width:600px){.logo-name{font-size:27px}.slide{aspect-ratio:16/10}.slide h2{font-size:18px}.slider .nav{display:none}.post-body{font-size:17px}.hsearch input{width:100%;max-width:none;flex:1}.hright{flex:1 1 100%}.hflight{flex:1 1 auto;width:auto}}
-@media (prefers-reduced-motion:reduce){*:not(.track){transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*:not(.track):not(.kb-cx-t){transition:none!important;animation:none!important}}
 ]]></b:skin>
 </head>
 <body expr:class='data:view.isHomepage ? &quot;is-home&quot; : &quot;&quot;'>
@@ -441,6 +449,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 <aside class='sidebar'>
 <div class='box dark cok' id='cok'>
 <div class='title'>Kochi Airport flights</div>
+<div class='kb-cx' id='kb-cx'><span class='kb-cx-l'>Cancelled</span><div class='kb-cx-in'><span class='kb-cx-t' id='kb-cx-t'>Checking…</span></div></div>
 <div class='seg2' id='kb-kind'><button class='on' data-k='departures' type='button'>Departures</button><button data-k='arrivals' type='button'>Arrivals</button></div>
 <div class='tabs' id='kb-type' role='tablist'><button aria-selected='true' class='tab on' data-t='domestic' role='tab' type='button'>Domestic · T1</button><button aria-selected='false' class='tab' data-t='international' role='tab' type='button'>International · T3</button></div>
 <div class='kb-list' id='kb-list'><div class='kb-empty'>Loading Kochi flights…</div></div>
@@ -632,6 +641,14 @@ h1,h2,h3{margin:0;line-height:1.35}
     var first=kbl.querySelector('.kb-row:not(.kb-done)');kbl.scrollTop=first?Math.max(0,first.offsetTop-2*first.offsetHeight):0;
     var u=$('kb-upd');if(u&&d.updated)u.textContent='Updated '+new Date(d.updated*1000).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+' IST · Data: Avionio · refreshes every 15 min';
   }
+  function kbcx(){
+    var t=$('kb-cx-t'),box=$('kb-cx');if(!t||!KB.data)return;var d=KB.data,items=[];
+    ['departures','arrivals'].forEach(function(k){['domestic','international'].forEach(function(ty){((d[k]||{})[ty]||[]).forEach(function(f){
+      if(/cancel/i.test(f.status||''))items.push(esc(f.time)+' '+(k==='departures'?'to ':'from ')+esc(f.city)+' · '+esc(f.flight)+' '+esc(f.airline));});});});
+    if(!items.length){box.classList.add('none');t.classList.remove('run');t.textContent='No cancellations reported at Kochi right now';return;}
+    box.classList.remove('none');var row=items.map(function(x){return '<span>'+x+'</span>';}).join('');
+    t.innerHTML=row+row;t.classList.add('run');t.style.setProperty('--dur',Math.max(20,Math.round(t.scrollWidth/2/40))+'s');
+  }
   function kbset(kind,type){
     if(kind)KB.kind=kind;if(type)KB.type=type;
     document.querySelectorAll('#kb-kind button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-k')===KB.kind);});
@@ -640,7 +657,7 @@ h1,h2,h3{margin:0;line-height:1.35}
   }
   if(kbl){
     fetch('https://raw.githubusercontent.com/balancedmedia2025-del/flyingturbo-ai/board/cok.json?t='+Math.floor(Date.now()/300000))
-      .then(function(r){return r.json();}).then(function(j){KB.data=j;kbdraw();}).catch(function(){kbdraw();});
+      .then(function(r){return r.json();}).then(function(j){KB.data=j;kbdraw();kbcx();}).catch(function(){kbdraw();});
     document.querySelectorAll('#kb-kind button').forEach(function(b){b.addEventListener('click',function(){kbset(b.getAttribute('data-k'));});});
     document.querySelectorAll('#kb-type .tab').forEach(function(b){b.addEventListener('click',function(){kbset(null,b.getAttribute('data-t'));});});
   }

@@ -542,7 +542,7 @@ h1,h2,h3{margin:0;line-height:1.35}
     var list=all.filter(function(f){return !done(f)||mins(f)>=nowMin-120;});
     kbl.innerHTML=list.length?list.map(function(f){
       var cs=f.codeshare&&f.codeshare.length?' · also '+f.codeshare.join(', '):'';
-      return '<div class="kb-row'+(done(f)?' kb-done':'')+'"><span class="kb-time">'+esc(f.time)+'</span><span class="kb-city">'+esc(f.city)+'<small>'+esc(f.iata)+'</small></span><span class="kb-st '+kbst(f.status)+'">'+esc((f.status||'Scheduled').replace(/^Estimated\s*/,'Exp ').replace(/^Exp $/,'Expected').replace(/^Departed\s*/,'Dep ').replace(/^Landed\s*/,'Landed ').trim())+'</span><span class="kb-fl">'+esc(f.flight)+' · '+esc(f.airline)+esc(cs)+'</span></div>';
+      return '<div class="kb-row'+(done(f)?' kb-done':'')+'"><span class="kb-time">'+esc(f.time)+'</span><span class="kb-city">'+esc(f.city)+'<small>'+esc(f.iata)+'</small></span><span class="kb-st '+kbst(f.status)+'">'+esc((f.status||'Scheduled').replace(/^Estimated\s*/,'Exp ').replace(/^Exp $/,'Expected').replace(/^Departed\s*/,'✓ Dep ').replace(/^Landed\s*/,'✓ Landed ').replace(/^Unknown$/,'No update').trim())+'</span><span class="kb-fl">'+esc(f.flight)+' · '+esc(f.airline)+esc(cs)+'</span></div>';
     }).join(''):'<div class="kb-empty">No '+(KB.type==='domestic'?'domestic':'international')+' '+KB.kind+' in the next few hours.</div>';
     var first=kbl.querySelector('.kb-row:not(.kb-done)');kbl.scrollTop=first?Math.max(0,first.offsetTop-kbl.offsetTop-2*58):0;
     var u=$('kb-upd');if(u&&d.updated)u.textContent='Updated '+new Date(d.updated*1000).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+' IST · Data: Avionio · refreshes every 15 min';

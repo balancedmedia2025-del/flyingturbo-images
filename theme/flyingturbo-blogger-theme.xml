@@ -411,6 +411,19 @@ h1,h2,h3{margin:0;line-height:1.35}
 </main>
 
 <aside class='sidebar'>
+<div class='box dark bk' id='book'>
+<div class='title'>Book flights</div>
+<div class='bk-seg' id='bk-trip'><button class='on' data-v='one' type='button'>One way</button><button data-v='ret' type='button'>Return</button></div>
+<div class='bk-ft'><label>From<select id='bk-from'><option selected="selected" value='COK'>Kochi (COK)</option><option value='TRV'>Thiruvananthapuram (TRV)</option><option value='CCJ'>Kozhikode (CCJ)</option><option value='CNN'>Kannur (CNN)</option><option value='DXB'>Dubai (DXB)</option><option value='AUH'>Abu Dhabi (AUH)</option><option value='SHJ'>Sharjah (SHJ)</option><option value='DOH'>Doha (DOH)</option><option value='MCT'>Muscat (MCT)</option><option value='BAH'>Bahrain (BAH)</option><option value='KWI'>Kuwait (KWI)</option><option value='RUH'>Riyadh (RUH)</option><option value='JED'>Jeddah (JED)</option><option value='DMM'>Dammam (DMM)</option><option value='BLR'>Bengaluru (BLR)</option><option value='BOM'>Mumbai (BOM)</option><option value='DEL'>Delhi (DEL)</option><option value='MAA'>Chennai (MAA)</option><option value='HYD'>Hyderabad (HYD)</option><option value='SIN'>Singapore (SIN)</option><option value='KUL'>Kuala Lumpur (KUL)</option><option value='LHR'>London (LHR)</option></select></label><button aria-label='Swap from and to' class='bk-swap' id='bk-swap' type='button'>&#8646;</button><label>To<select id='bk-to'><option value='COK'>Kochi (COK)</option><option value='TRV'>Thiruvananthapuram (TRV)</option><option value='CCJ'>Kozhikode (CCJ)</option><option value='CNN'>Kannur (CNN)</option><option selected="selected" value='DXB'>Dubai (DXB)</option><option value='AUH'>Abu Dhabi (AUH)</option><option value='SHJ'>Sharjah (SHJ)</option><option value='DOH'>Doha (DOH)</option><option value='MCT'>Muscat (MCT)</option><option value='BAH'>Bahrain (BAH)</option><option value='KWI'>Kuwait (KWI)</option><option value='RUH'>Riyadh (RUH)</option><option value='JED'>Jeddah (JED)</option><option value='DMM'>Dammam (DMM)</option><option value='BLR'>Bengaluru (BLR)</option><option value='BOM'>Mumbai (BOM)</option><option value='DEL'>Delhi (DEL)</option><option value='MAA'>Chennai (MAA)</option><option value='HYD'>Hyderabad (HYD)</option><option value='SIN'>Singapore (SIN)</option><option value='KUL'>Kuala Lumpur (KUL)</option><option value='LHR'>London (LHR)</option></select></label></div>
+<div class='bk-2'><label>Depart<input id='bk-d1' type='date'/></label><label class='off' id='bk-d2w'>Return<input disabled='disabled' id='bk-d2' type='date'/></label></div>
+<label>Travellers<select id='bk-pax'><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<div class='bk-err' id='bk-err'/>
+<small>Search on</small>
+<button class='bk-go main' data-s='g' type='button'>Google Flights</button>
+<div class='bk-2'><button class='bk-go' data-s='s' type='button'>Skyscanner</button><button class='bk-go' data-s='m' type='button'>MakeMyTrip</button></div>
+<small>Prices and booking are on the partner site. Flying Turbo doesn't sell tickets.</small>
+</div>
+
 <div class='box dark cok' id='cok'>
 <div class='title'>Kochi Airport flights</div>
 <div class='seg2' id='kb-kind'><button class='on' data-k='departures' type='button'>Departures</button><button data-k='arrivals' type='button'>Arrivals</button></div>
@@ -424,19 +437,6 @@ h1,h2,h3{margin:0;line-height:1.35}
 <button class='btn wa-btn' id='fsend' type='button'>Send to family on WhatsApp</button>
 </form>
 <small>Live status opens on Flightradar24. Always confirm with your airline. <a href='/p/kochi-flight-status.html' style='color:#ffd166'>More Kochi flight info →</a></small>
-</div>
-
-<div class='box dark bk' id='book'>
-<div class='title'>Book flights</div>
-<div class='bk-seg' id='bk-trip'><button class='on' data-v='one' type='button'>One way</button><button data-v='ret' type='button'>Return</button></div>
-<div class='bk-ft'><label>From<select id='bk-from'><option selected="selected" value='COK'>Kochi (COK)</option><option value='TRV'>Thiruvananthapuram (TRV)</option><option value='CCJ'>Kozhikode (CCJ)</option><option value='CNN'>Kannur (CNN)</option><option value='DXB'>Dubai (DXB)</option><option value='AUH'>Abu Dhabi (AUH)</option><option value='SHJ'>Sharjah (SHJ)</option><option value='DOH'>Doha (DOH)</option><option value='MCT'>Muscat (MCT)</option><option value='BAH'>Bahrain (BAH)</option><option value='KWI'>Kuwait (KWI)</option><option value='RUH'>Riyadh (RUH)</option><option value='JED'>Jeddah (JED)</option><option value='DMM'>Dammam (DMM)</option><option value='BLR'>Bengaluru (BLR)</option><option value='BOM'>Mumbai (BOM)</option><option value='DEL'>Delhi (DEL)</option><option value='MAA'>Chennai (MAA)</option><option value='HYD'>Hyderabad (HYD)</option><option value='SIN'>Singapore (SIN)</option><option value='KUL'>Kuala Lumpur (KUL)</option><option value='LHR'>London (LHR)</option></select></label><button aria-label='Swap from and to' class='bk-swap' id='bk-swap' type='button'>&#8646;</button><label>To<select id='bk-to'><option value='COK'>Kochi (COK)</option><option value='TRV'>Thiruvananthapuram (TRV)</option><option value='CCJ'>Kozhikode (CCJ)</option><option value='CNN'>Kannur (CNN)</option><option selected="selected" value='DXB'>Dubai (DXB)</option><option value='AUH'>Abu Dhabi (AUH)</option><option value='SHJ'>Sharjah (SHJ)</option><option value='DOH'>Doha (DOH)</option><option value='MCT'>Muscat (MCT)</option><option value='BAH'>Bahrain (BAH)</option><option value='KWI'>Kuwait (KWI)</option><option value='RUH'>Riyadh (RUH)</option><option value='JED'>Jeddah (JED)</option><option value='DMM'>Dammam (DMM)</option><option value='BLR'>Bengaluru (BLR)</option><option value='BOM'>Mumbai (BOM)</option><option value='DEL'>Delhi (DEL)</option><option value='MAA'>Chennai (MAA)</option><option value='HYD'>Hyderabad (HYD)</option><option value='SIN'>Singapore (SIN)</option><option value='KUL'>Kuala Lumpur (KUL)</option><option value='LHR'>London (LHR)</option></select></label></div>
-<div class='bk-2'><label>Depart<input id='bk-d1' type='date'/></label><label class='off' id='bk-d2w'>Return<input disabled='disabled' id='bk-d2' type='date'/></label></div>
-<label>Travellers<select id='bk-pax'><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-<div class='bk-err' id='bk-err'/>
-<small>Search on</small>
-<button class='bk-go main' data-s='g' type='button'>Google Flights</button>
-<div class='bk-2'><button class='bk-go' data-s='s' type='button'>Skyscanner</button><button class='bk-go' data-s='m' type='button'>MakeMyTrip</button></div>
-<small>Prices and booking are on the partner site. Flying Turbo doesn't sell tickets.</small>
 </div>
 
 <div class='box dark gta' id='getting-there'>

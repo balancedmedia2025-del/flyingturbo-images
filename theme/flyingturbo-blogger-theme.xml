@@ -40,15 +40,12 @@
 <script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"Flying Turbo","url":"https://www.flyingturbo.com/","inLanguage":"ml","potentialAction":{"@type":"SearchAction","target":"https://www.flyingturbo.com/search?q={q}","query-input":"required name=q"}}</script>
 </b:if>
 <link href='https://fonts.googleapis.com' rel='preconnect'/>
-<link as='font' crossorigin='anonymous' href='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/fonts/rachana-regular.woff' rel='preload' type='font/woff'/>
 <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
-<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Sans+Malayalam:wght@400;600;700&amp;display=swap' rel='stylesheet'/>
+<link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Noto+Serif+Malayalam:wght@400;600;700;800&amp;display=swap' rel='stylesheet'/>
 <b:skin version='1.0.0'><![CDATA[
 /* Flying Turbo theme · flyingturbo.com
    Colours: sky #1e88e5, deep sky #1565c0, night #0a1a2f, turbo orange #ff6b1a */
-@font-face{font-family:'Rachana';src:url('https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/fonts/rachana-regular.woff') format('woff');font-weight:400;font-display:swap}
-@font-face{font-family:'Rachana';src:url('https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/fonts/rachana-bold.woff') format('woff');font-weight:600 800;font-display:swap}
-:root{--sky:#1e88e5;--sky2:#1565c0;--night:#0a1a2f;--turbo:#ff6b1a;--ice:#e3f0ff;--line:#d6e4f5;--muted:#5a6b80;--en:'Rachana','Inter',system-ui,sans-serif;--ml:'Rachana','Noto Sans Malayalam','Inter',system-ui,sans-serif}
+:root{--sky:#1e88e5;--sky2:#1565c0;--night:#0a1a2f;--turbo:#ff6b1a;--ice:#e3f0ff;--line:#d6e4f5;--muted:#5a6b80;--en:'Rachana','Noto Serif Malayalam','Inter',sans-serif;--ml:'Rachana','Noto Serif Malayalam',serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--night);font:16px/1.65 var(--ml);overflow-x:hidden}
 a{color:var(--night);text-decoration:none}a:hover{color:var(--sky2)}
@@ -59,7 +56,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 /* top bar */
 .freeze{position:sticky;top:0;z-index:50;box-shadow:0 4px 14px rgba(6,18,36,.18)}
 @media(max-width:900px){.freeze{position:static;box-shadow:none}}
-.topbar{background:var(--night);color:#cfe3ff;font:11.5px/1.2 var(--en)}
+.topbar{background:var(--night);color:#cfe3ff;font:11.5px/1.2 'Inter',sans-serif}
 .topbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;justify-content:space-between;padding-top:3px;padding-bottom:3px}
 .topbar a{color:#cfe3ff}
 .topbar .lang{display:inline-flex;align-items:center;gap:5px;margin-left:auto}
@@ -71,9 +68,9 @@ h1,h2,h3{margin:0;line-height:1.35}
 .site-header{background:var(--sky);color:#fff}
 .site-header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:9px;padding-bottom:9px}
 .logo{display:flex;align-items:center;gap:14px;color:#fff}.logo:hover{color:#fff}
-.logo-name{font:italic 800 28px/1 var(--en);letter-spacing:-1px;display:block}
+.logo-name{font:italic 800 28px/1 'Inter',sans-serif;letter-spacing:-1px;display:block}
 .logo-name b{color:var(--night)}
-.logo-tag{font:13px var(--en);color:#e3f0ff;display:block;margin-top:3px}
+.logo-tag{font:13px 'Inter',sans-serif;color:#e3f0ff;display:block;margin-top:3px}
 .hsearch{display:flex;gap:10px;flex:0 1 auto}
 .hright .btn{height:38px}
 .hright{display:flex;align-items:center;gap:12px;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end}

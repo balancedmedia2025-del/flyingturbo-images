@@ -62,8 +62,8 @@ h1,h2,h3{margin:0;line-height:1.35}
 .logo-name{font:italic 800 34px/1 var(--en);letter-spacing:-.5px;display:block}
 .logo-name b{color:var(--night)}
 .logo-tag{font:14px var(--en);color:#e3f0ff;display:block;margin-top:5px}
-.hsearch{display:flex;gap:10px;flex-wrap:wrap;flex:1 1 320px;justify-content:center}
-.hright{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.hsearch{display:flex;gap:10px;flex:0 1 auto}
+.hright{display:flex;align-items:center;gap:12px;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end}
 .hflight{flex:0 0 auto;background:var(--night);border-radius:12px;padding:7px 9px;display:flex;flex-direction:column;gap:5px;width:205px}
 .hflight .hf-title{display:flex;align-items:center;gap:8px;color:#fff;font:700 12px var(--en);white-space:nowrap}
 .hflight .dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px #2ecc7133;flex:none}
@@ -71,7 +71,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 .hflight .hf-row a{display:flex;align-items:center;justify-content:center;min-height:26px;border-radius:7px;background:#fff;color:var(--night);font:700 12px var(--en)}
 .hflight .hf-row a:hover{background:#ffd166}
 .hflight .hf-sub{font:10.5px var(--en);color:#9fb6d1;text-align:center;white-space:nowrap}
-.hsearch input{width:260px;max-width:62vw;height:44px;border:0;border-radius:10px;padding:0 14px;font:16px var(--en)}
+.hsearch input{width:230px;max-width:62vw;height:44px;border:0;border-radius:10px;padding:0 14px;font:16px var(--en)}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--turbo);color:#fff;font:700 15px var(--en);cursor:pointer}
 .btn:hover{background:#e85a0c;color:#fff}
 .menu{background:var(--sky2)}
@@ -226,11 +226,12 @@ h1,h2,h3{margin:0;line-height:1.35}
 <img alt='' class='logo-img' height='56' src='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/flyingturbo-logo-96.png' width='56'/>
 <span><span class='logo-name'>FLYING <b>TURBO</b></span><span class='logo-tag'>Aviation news, flight updates and reviews</span></span>
 </a>
+
+<div class='hright'>
 <form action='/search' class='hsearch' method='get' role='search'>
 <label for='hq' style='position:absolute;left:-9999px'>Search</label>
 <input id='hq' name='q' placeholder='Search flights, airlines, airports…' type='search'/>
 </form>
-<div class='hright'>
 <a class='btn' href='#follow'>Follow</a>
 <div class='hflight'>
 <a class='hf-title' href='/p/kochi-flight-status.html'><span class='dot'/>Kochi Airport flight status</a>

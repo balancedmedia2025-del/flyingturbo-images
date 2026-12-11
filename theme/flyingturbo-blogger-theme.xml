@@ -196,6 +196,21 @@ h1,h2,h3{margin:0;line-height:1.35}
 .bk .bk-go.main{height:42px!important;min-height:0!important}
 .bk .bk-2 .bk-go{height:38px!important;min-height:0!important}
 .bk-go:hover{background:#fff;color:#0a1a30}.bk-go.main:hover{background:#ff8540;color:#fff}
+.bk-bar{background:var(--night);border-radius:16px;padding:12px 14px;margin-bottom:16px;color:#fff}
+.bk-bar .bk-top{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.bk-bar .bk-top strong{font:700 16px var(--en)}
+.bk-bar .bk-seg{margin:0;width:180px}
+.bk-bar .bk-seg button{padding:5px}
+.bk-bar .bk-note{font:11px var(--en);color:#8fa8c8;margin-left:auto}
+.bk-bar .bk-row{display:grid;grid-template-columns:1.3fr 30px 1.3fr 1fr 1fr .6fr auto;gap:6px;align-items:end}
+.bk-bar label{margin:0;font-size:11px}
+.bk-bar select,.bk-bar input{height:38px;font-size:13px;padding:0 6px}
+.bk-bar .bk-swap{height:38px;margin:0;padding:0}
+.bk-bar .bk-go.main{height:38px!important;width:auto;padding:0 18px!important;margin:0}
+.bk-bar .bk-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font:11px var(--en);color:#8fa8c8}
+.bk-bar .bk-go.link{display:inline!important;width:auto;height:auto!important;border:0;background:none;color:#ffd166;font:600 11px var(--en);padding:0!important;margin:0;text-decoration:underline}
+.bk-bar .bk-go.link:hover{background:none;color:#fff}
+@media(max-width:760px){.bk-bar .bk-row{grid-template-columns:1fr 30px 1fr;}.bk-bar .bk-row label:nth-of-type(3),.bk-bar .bk-row label:nth-of-type(4){grid-column:span 1}.bk-bar .bk-row .bk-pax{grid-column:1}.bk-bar .bk-go.main{grid-column:2/4}.bk-bar .bk-note{display:none}}
 .gta-card{background:#0f2440;border-radius:10px;padding:10px 12px;margin-bottom:8px}
 .gta-h{display:flex;align-items:center;gap:8px;font:700 14px var(--en);color:#fff}
 .gta-i{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:#ffd166;color:#0a1a30;font:800 11px var(--en)}
@@ -367,6 +382,19 @@ h1,h2,h3{margin:0;line-height:1.35}
 <b:if cond='data:view.isLabelSearch'><h1 class='sec-title'><data:view.search.label/></h1>
 <b:elseif cond='data:view.isSearch'/><h1 class='sec-title'>Search results</h1>
 <b:elseif cond='data:view.isHomepage'/><h1 style='position:absolute;left:-9999px'>Flying Turbo: aviation news in Malayalam</h1>
+<div class='bk bk-bar' id='book'>
+<div class='bk-top'><strong>Book flights</strong><div class='bk-seg' id='bk-trip'><button class='on' data-v='one' type='button'>One way</button><button data-v='ret' type='button'>Return</button></div><span class='bk-note'>Opens Google Flights, Skyscanner or MakeMyTrip</span></div>
+<div class='bk-row'>
+<label>From<select id='bk-from'><option selected="selected" value='COK'>Kochi (COK)</option><option value='TRV'>Thiruvananthapuram (TRV)</option><option value='CCJ'>Kozhikode (CCJ)</option><option value='CNN'>Kannur (CNN)</option><option value='DXB'>Dubai (DXB)</option><option value='AUH'>Abu Dhabi (AUH)</option><option value='SHJ'>Sharjah (SHJ)</option><option value='DOH'>Doha (DOH)</option><option value='MCT'>Muscat (MCT)</option><option value='BAH'>Bahrain (BAH)</option><option value='KWI'>Kuwait (KWI)</option><option value='RUH'>Riyadh (RUH)</option><option value='JED'>Jeddah (JED)</option><option value='DMM'>Dammam (DMM)</option><option value='BLR'>Bengaluru (BLR)</option><option value='BOM'>Mumbai (BOM)</option><option value='DEL'>Delhi (DEL)</option><option value='MAA'>Chennai (MAA)</option><option value='HYD'>Hyderabad (HYD)</option><option value='SIN'>Singapore (SIN)</option><option value='KUL'>Kuala Lumpur (KUL)</option><option value='LHR'>London (LHR)</option></select></label>
+<button aria-label='Swap from and to' class='bk-swap' id='bk-swap' type='button'>&#8646;</button>
+<label>To<select id='bk-to'><option value='COK'>Kochi (COK)</option><option value='TRV'>Thiruvananthapuram (TRV)</option><option value='CCJ'>Kozhikode (CCJ)</option><option value='CNN'>Kannur (CNN)</option><option selected="selected" value='DXB'>Dubai (DXB)</option><option value='AUH'>Abu Dhabi (AUH)</option><option value='SHJ'>Sharjah (SHJ)</option><option value='DOH'>Doha (DOH)</option><option value='MCT'>Muscat (MCT)</option><option value='BAH'>Bahrain (BAH)</option><option value='KWI'>Kuwait (KWI)</option><option value='RUH'>Riyadh (RUH)</option><option value='JED'>Jeddah (JED)</option><option value='DMM'>Dammam (DMM)</option><option value='BLR'>Bengaluru (BLR)</option><option value='BOM'>Mumbai (BOM)</option><option value='DEL'>Delhi (DEL)</option><option value='MAA'>Chennai (MAA)</option><option value='HYD'>Hyderabad (HYD)</option><option value='SIN'>Singapore (SIN)</option><option value='KUL'>Kuala Lumpur (KUL)</option><option value='LHR'>London (LHR)</option></select></label>
+<label>Depart<input id='bk-d1' type='date'/></label>
+<label class='off' id='bk-d2w'>Return<input disabled='disabled' id='bk-d2' type='date'/></label>
+<label class='bk-pax'>Travellers<select id='bk-pax'><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<button class='bk-go main' data-s='g' type='button'>Search</button>
+</div>
+<div class='bk-foot'><span class='bk-err' id='bk-err'/><span>Also on <button class='bk-go link' data-s='s' type='button'>Skyscanner</button> · <button class='bk-go link' data-s='m' type='button'>MakeMyTrip</button></span></div>
+</div>
 <div class='slider' id='slider' aria-label='Top 10 latest news'><div class='slides' id='slides'/><button aria-label='Previous' class='nav prev' type='button'>&#8249;</button><button aria-label='Next' class='nav next' type='button'>&#8250;</button><div class='dots' id='dots'/></div>
 <h2 class='sec-title'>Latest news</h2>
 </b:if>
@@ -411,19 +439,6 @@ h1,h2,h3{margin:0;line-height:1.35}
 </main>
 
 <aside class='sidebar'>
-<div class='box dark bk' id='book'>
-<div class='title'>Book flights</div>
-<div class='bk-seg' id='bk-trip'><button class='on' data-v='one' type='button'>One way</button><button data-v='ret' type='button'>Return</button></div>
-<div class='bk-ft'><label>From<select id='bk-from'><option selected="selected" value='COK'>Kochi (COK)</option><option value='TRV'>Thiruvananthapuram (TRV)</option><option value='CCJ'>Kozhikode (CCJ)</option><option value='CNN'>Kannur (CNN)</option><option value='DXB'>Dubai (DXB)</option><option value='AUH'>Abu Dhabi (AUH)</option><option value='SHJ'>Sharjah (SHJ)</option><option value='DOH'>Doha (DOH)</option><option value='MCT'>Muscat (MCT)</option><option value='BAH'>Bahrain (BAH)</option><option value='KWI'>Kuwait (KWI)</option><option value='RUH'>Riyadh (RUH)</option><option value='JED'>Jeddah (JED)</option><option value='DMM'>Dammam (DMM)</option><option value='BLR'>Bengaluru (BLR)</option><option value='BOM'>Mumbai (BOM)</option><option value='DEL'>Delhi (DEL)</option><option value='MAA'>Chennai (MAA)</option><option value='HYD'>Hyderabad (HYD)</option><option value='SIN'>Singapore (SIN)</option><option value='KUL'>Kuala Lumpur (KUL)</option><option value='LHR'>London (LHR)</option></select></label><button aria-label='Swap from and to' class='bk-swap' id='bk-swap' type='button'>&#8646;</button><label>To<select id='bk-to'><option value='COK'>Kochi (COK)</option><option value='TRV'>Thiruvananthapuram (TRV)</option><option value='CCJ'>Kozhikode (CCJ)</option><option value='CNN'>Kannur (CNN)</option><option selected="selected" value='DXB'>Dubai (DXB)</option><option value='AUH'>Abu Dhabi (AUH)</option><option value='SHJ'>Sharjah (SHJ)</option><option value='DOH'>Doha (DOH)</option><option value='MCT'>Muscat (MCT)</option><option value='BAH'>Bahrain (BAH)</option><option value='KWI'>Kuwait (KWI)</option><option value='RUH'>Riyadh (RUH)</option><option value='JED'>Jeddah (JED)</option><option value='DMM'>Dammam (DMM)</option><option value='BLR'>Bengaluru (BLR)</option><option value='BOM'>Mumbai (BOM)</option><option value='DEL'>Delhi (DEL)</option><option value='MAA'>Chennai (MAA)</option><option value='HYD'>Hyderabad (HYD)</option><option value='SIN'>Singapore (SIN)</option><option value='KUL'>Kuala Lumpur (KUL)</option><option value='LHR'>London (LHR)</option></select></label></div>
-<div class='bk-2'><label>Depart<input id='bk-d1' type='date'/></label><label class='off' id='bk-d2w'>Return<input disabled='disabled' id='bk-d2' type='date'/></label></div>
-<label>Travellers<select id='bk-pax'><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
-<div class='bk-err' id='bk-err'/>
-<small>Search on</small>
-<button class='bk-go main' data-s='g' type='button'>Google Flights</button>
-<div class='bk-2'><button class='bk-go' data-s='s' type='button'>Skyscanner</button><button class='bk-go' data-s='m' type='button'>MakeMyTrip</button></div>
-<small>Prices and booking are on the partner site. Flying Turbo doesn't sell tickets.</small>
-</div>
-
 <div class='box dark cok' id='cok'>
 <div class='title'>Kochi Airport flights</div>
 <div class='seg2' id='kb-kind'><button class='on' data-k='departures' type='button'>Departures</button><button data-k='arrivals' type='button'>Arrivals</button></div>

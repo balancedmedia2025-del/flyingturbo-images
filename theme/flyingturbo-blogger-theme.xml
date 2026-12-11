@@ -6,6 +6,8 @@
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
 <b:include data='blog' name='all-head-content'/>
 <b:include data='blog' name='google-analytics'/>
+<script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5967367020962702'/>
+
 <b:if cond='data:view.isHomepage'>
 <meta content='Flying Turbo: Malayalam aviation news – airlines, Kochi and Gulf flights, airports, aircraft, flight reviews and IAF updates.' name='description'/>
 <meta content='Flying Turbo: Malayalam aviation news – airlines, Kochi and Gulf flights, airports, aircraft, flight reviews and IAF updates.' property='og:description'/>

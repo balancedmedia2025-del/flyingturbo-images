@@ -64,13 +64,19 @@ h1,h2,h3{margin:0;line-height:1.35}
 .logo-tag{font:14px var(--en);color:#e3f0ff;display:block;margin-top:5px}
 .hsearch{display:flex;gap:10px;flex:0 1 auto}
 .hright{display:flex;align-items:center;gap:12px;flex:0 1 auto;flex-wrap:wrap;justify-content:flex-end}
-.hflight{flex:0 0 auto;background:var(--night);border-radius:12px;padding:7px 9px;display:flex;flex-direction:column;gap:5px;width:205px}
-.hflight .hf-title{display:flex;align-items:center;gap:8px;color:#fff;font:700 12px var(--en);white-space:nowrap}
-.hflight .dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px #2ecc7133;flex:none}
-.hflight .hf-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.hflight .hf-row a{display:flex;align-items:center;justify-content:center;min-height:26px;border-radius:7px;background:#fff;color:var(--night);font:700 12px var(--en)}
-.hflight .hf-row a:hover{background:#ffd166}
-.hflight .hf-sub{font:10.5px var(--en);color:#9fb6d1;text-align:center;white-space:nowrap}
+.hflight{flex:0 0 auto;display:flex;align-items:stretch;gap:10px;padding:8px 10px 8px 8px;border-radius:12px;background:linear-gradient(180deg,#0f2440,#0a1a30);border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 18px rgba(6,18,36,.25)}
+.hflight .hf-code{display:flex;align-items:center;justify-content:center;width:46px;border-radius:8px;background:#ffd166;color:#0a1a30;font:800 14px/1 var(--en);letter-spacing:1px}
+.hflight .hf-main{display:flex;flex-direction:column;gap:6px;min-width:0}
+.hflight .hf-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hflight .hf-head a{color:#fff;font:700 13px var(--en);letter-spacing:.2px;white-space:nowrap}
+.hflight .hf-live{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border-radius:20px;background:rgba(46,204,113,.14);color:#5ee39a;font:700 10px var(--en);letter-spacing:.8px}
+.hflight .dot{width:6px;height:6px;border-radius:50%;background:#2ecc71;animation:hfpulse 1.6s ease-in-out infinite}
+@keyframes hfpulse{50%{opacity:.35}}
+.hflight .hf-row{display:flex;gap:6px}
+.hflight .hf-row a{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:7px;border:1px solid rgba(255,255,255,.22);color:#e8f1ff;font:600 12px var(--en);white-space:nowrap;transition:background .15s,color .15s}
+.hflight .hf-row a:hover{background:#fff;color:#0a1a30}
+.hflight .hf-row svg{width:14px;height:14px;fill:currentColor}
+.hflight .hf-sub{font:10.5px var(--en);color:#8fa8c8;letter-spacing:.2px;white-space:nowrap}
 .hsearch input{width:230px;max-width:62vw;height:44px;border:0;border-radius:10px;padding:0 14px;font:16px var(--en)}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--turbo);color:#fff;font:700 15px var(--en);cursor:pointer}
 .btn:hover{background:#e85a0c;color:#fff}
@@ -234,9 +240,12 @@ h1,h2,h3{margin:0;line-height:1.35}
 </form>
 <a class='btn' href='#follow'>Follow</a>
 <div class='hflight'>
-<a class='hf-title' href='/p/kochi-flight-status.html'><span class='dot'/>Kochi Airport flight status</a>
-<div class='hf-row'><a data-w='departures' href='/p/kochi-flight-status.html'>Departures</a><a data-w='arrivals' href='/p/kochi-flight-status.html#arrivals'>Arrivals</a></div>
-<span class='hf-sub'>Domestic · T1  |  International · T3</span>
+<a class='hf-code' href='/p/kochi-flight-status.html' title='Kochi Airport flight status'>COK</a>
+<div class='hf-main'>
+<div class='hf-head'><a href='/p/kochi-flight-status.html'>Kochi Airport</a><span class='hf-live'><span class='dot'/>LIVE</span></div>
+<div class='hf-row'><a data-w='departures' href='/p/kochi-flight-status.html'><svg aria-hidden='true' viewBox='0 0 24 24'><path d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z' transform='rotate(45 12 12)'/></svg>Departures</a><a data-w='arrivals' href='/p/kochi-flight-status.html#arrivals'><svg aria-hidden='true' viewBox='0 0 24 24'><path d='M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z' transform='rotate(135 12 12)'/></svg>Arrivals</a></div>
+<span class='hf-sub'>T1 Domestic · T3 International</span>
+</div>
 </div>
 </div>
 </div>

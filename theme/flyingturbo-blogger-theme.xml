@@ -38,12 +38,15 @@
 <script type='application/ld+json'>{"@context":"https://schema.org","@type":"WebSite","name":"Flying Turbo","url":"https://www.flyingturbo.com/","inLanguage":"ml","potentialAction":{"@type":"SearchAction","target":"https://www.flyingturbo.com/search?q={q}","query-input":"required name=q"}}</script>
 </b:if>
 <link href='https://fonts.googleapis.com' rel='preconnect'/>
+<link as='font' crossorigin='anonymous' href='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/fonts/rachana-regular.woff' rel='preload' type='font/woff'/>
 <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
 <link href='https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&amp;family=Noto+Sans+Malayalam:wght@400;600;700&amp;display=swap' rel='stylesheet'/>
 <b:skin version='1.0.0'><![CDATA[
 /* Flying Turbo theme · flyingturbo.com
    Colours: sky #1e88e5, deep sky #1565c0, night #0a1a2f, turbo orange #ff6b1a */
-:root{--sky:#1e88e5;--sky2:#1565c0;--night:#0a1a2f;--turbo:#ff6b1a;--ice:#e3f0ff;--line:#d6e4f5;--muted:#5a6b80;--en:'Outfit',system-ui,sans-serif;--ml:'Noto Sans Malayalam','Outfit',system-ui,sans-serif}
+@font-face{font-family:'Rachana';src:url('https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/fonts/rachana-regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Rachana';src:url('https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/fonts/rachana-bold.woff') format('woff');font-weight:600 800;font-display:swap}
+:root{--sky:#1e88e5;--sky2:#1565c0;--night:#0a1a2f;--turbo:#ff6b1a;--ice:#e3f0ff;--line:#d6e4f5;--muted:#5a6b80;--en:'Outfit',system-ui,sans-serif;--ml:'Rachana','Noto Sans Malayalam','Outfit',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--night);font:16px/1.65 var(--ml);overflow-x:hidden}
 a{color:var(--night);text-decoration:none}a:hover{color:var(--sky2)}
@@ -100,7 +103,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 /* layout */
 .main{display:flex;flex-wrap:wrap;gap:28px;padding-top:28px;padding-bottom:44px}
 .content{flex:999 1 620px}
-.sidebar{flex:1 1 300px;display:flex;flex-direction:column;gap:22px}
+.sidebar{flex:1 1 370px;display:flex;flex-direction:column;gap:22px}
 .sec-title{font:700 24px var(--en);display:flex;align-items:center;gap:10px;margin:0 0 16px}
 .sec-title:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--turbo)}
 /* post list */

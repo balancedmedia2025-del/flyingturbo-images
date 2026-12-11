@@ -175,6 +175,16 @@ h1,h2,h3{margin:0;line-height:1.35}
 .cok .seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#132a47;padding:3px;border-radius:10px;margin-bottom:8px}
 .cok .seg2 button{min-height:40px;border:0;border-radius:8px;background:transparent;color:#cfe3ff;font:700 13px var(--en);cursor:pointer}
 .cok .seg2 button.on{background:#fff;color:var(--night)}
+.kb-list{max-height:430px;overflow-y:auto;border-radius:10px;background:#0f2440}
+.kb-row{display:grid;grid-template-columns:46px 1fr auto;gap:2px 10px;padding:9px 12px;border-bottom:1px solid #1d3557;align-items:center}
+.kb-row:last-child{border-bottom:0}
+.kb-time{font:700 15px var(--en);color:#fff}
+.kb-city{font:700 14px var(--en);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kb-city small{display:inline;margin:0 0 0 4px;font:600 11px var(--en);color:#8fa8c8}
+.kb-fl{grid-column:2;font:12px var(--en);color:#9fb6d1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kb-st{grid-row:1/3;grid-column:3;font:700 11px var(--en);padding:4px 8px;border-radius:6px;background:#1d3557;color:#cfe3ff;text-align:center;max-width:96px}
+.kb-st.ok{background:rgba(46,204,113,.16);color:#5ee39a}.kb-st.warn{background:rgba(255,209,102,.16);color:#ffd166}.kb-st.bad{background:rgba(255,99,99,.18);color:#ff8a8a}
+.kb-empty{padding:22px;text-align:center;font:14px var(--en);color:#9fb6d1}
 .cok #cokframe{display:block;width:100%;height:420px;border:0;border-radius:10px;background:#fff}
 .cok form{margin-top:16px;padding-top:14px;border-top:1px solid #1f3352}
 .wa-btn{background:#1a8d48!important}.wa-btn:hover{background:#13703a!important}
@@ -370,11 +380,11 @@ h1,h2,h3{margin:0;line-height:1.35}
 
 <aside class='sidebar'>
 <div class='box dark cok' id='cok'>
-<div class='title'>Live now at Kochi</div>
-<div class='live'>
-<div class='seg2'><button class='on' data-w='departures' type='button'>Departures</button><button data-w='arrivals' type='button'>Arrivals</button></div>
-<iframe id='cokframe' loading='lazy' src='https://www.avionio.com/widget/en/cok/departures?style=3' title='Kochi Airport live flights'/>
-<small class='tip'>Live data: <a href='https://www.avionio.com/' rel='noopener' style='color:#ffd166' target='_blank'>Avionio</a> · updates automatically</small></div>
+<div class='title'>Kochi Airport flights</div>
+<div class='seg2' id='kb-kind'><button class='on' data-k='departures' type='button'>Departures</button><button data-k='arrivals' type='button'>Arrivals</button></div>
+<div class='tabs' id='kb-type' role='tablist'><button aria-selected='true' class='tab on' data-t='domestic' role='tab' type='button'>Domestic · T1</button><button aria-selected='false' class='tab' data-t='international' role='tab' type='button'>International · T3</button></div>
+<div class='kb-list' id='kb-list'><div class='kb-empty'>Loading Kochi flights…</div></div>
+<small class='tip' id='kb-upd'>Data: Avionio · refreshes every 15 minutes</small>
 <form id='track'>
 <label for='fno'>Check one flight: enter the flight number</label>
 <input autocomplete='off' id='fno' maxlength='8' placeholder='IX435 or EK531'/>
@@ -511,20 +521,38 @@ h1,h2,h3{margin:0;line-height:1.35}
   var body=$('post-body'),rt=$('readtime');
   if(body&&rt){var w=(body.textContent||'').trim().split(/\s+/).length;rt.textContent=Math.max(1,Math.round(w/180))+' min read';}
   /* Kochi status tabs */
-  document.querySelectorAll('.cok .tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.cok .tab:not(#kb-type .tab)').forEach(function(b){b.addEventListener('click',function(){
     var t=b.getAttribute('data-t');
     document.querySelectorAll('.cok .tab').forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on?'true':'false');});
     document.querySelectorAll('.cok .pane').forEach(function(p){p.hidden=p.getAttribute('data-p')!==t;});
   });});
-  /* live board in the sidebar */
-  document.querySelectorAll('.cok .seg2 button').forEach(function(b){b.addEventListener('click',function(){
-    document.querySelectorAll('.cok .seg2 button').forEach(function(x){x.classList.toggle('on',x===b);});
-    var f=$('cokframe');if(f)f.src='https://www.avionio.com/widget/en/cok/'+b.getAttribute('data-w')+'?style=3';
-  });});
+  /* Kochi board: domestic / international, departures / arrivals */
+  var KB={kind:'departures',type:'domestic',data:null},kbl=$('kb-list');
+  function kbst(t){var l=t.toLowerCase();return /cancel|divert/.test(l)?'bad':/delay/.test(l)?'warn':/departed|landed|arrived/.test(l)?'ok':/boarding|gate|check|estimated/.test(l)?'warn':'';}
+  function kbdraw(){
+    if(!kbl)return;var d=KB.data;
+    if(!d){kbl.innerHTML='<div class="kb-empty">Could not load flights. <a href="/p/kochi-flight-status.html" style="color:#ffd166">Open the full board</a></div>';return;}
+    var list=(d[KB.kind]||{})[KB.type]||[];
+    kbl.innerHTML=list.length?list.map(function(f){
+      var cs=f.codeshare&&f.codeshare.length?' · also '+f.codeshare.join(', '):'';
+      return '<div class="kb-row"><span class="kb-time">'+esc(f.time)+'</span><span class="kb-city">'+(KB.kind==='departures'?'To ':'From ')+esc(f.city)+'<small>'+esc(f.iata)+'</small></span><span class="kb-st '+kbst(f.status)+'">'+esc(f.status||'Scheduled')+'</span><span class="kb-fl">'+esc(f.flight)+' · '+esc(f.airline)+esc(cs)+'</span></div>';
+    }).join(''):'<div class="kb-empty">No '+(KB.type==='domestic'?'domestic':'international')+' '+KB.kind+' in the next few hours.</div>';
+    var u=$('kb-upd');if(u&&d.updated)u.textContent='Updated '+new Date(d.updated*1000).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+' IST · Data: Avionio · refreshes every 15 min';
+  }
+  function kbset(kind,type){
+    if(kind)KB.kind=kind;if(type)KB.type=type;
+    document.querySelectorAll('#kb-kind button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-k')===KB.kind);});
+    document.querySelectorAll('#kb-type .tab').forEach(function(x){var on=x.getAttribute('data-t')===KB.type;x.classList.toggle('on',on);x.setAttribute('aria-selected',on?'true':'false');});
+    kbdraw();
+  }
+  if(kbl){
+    fetch('https://raw.githubusercontent.com/balancedmedia2025-del/flyingturbo-ai/board/cok.json?t='+Math.floor(Date.now()/300000))
+      .then(function(r){return r.json();}).then(function(j){KB.data=j;kbdraw();}).catch(function(){kbdraw();});
+    document.querySelectorAll('#kb-kind button').forEach(function(b){b.addEventListener('click',function(){kbset(b.getAttribute('data-k'));});});
+    document.querySelectorAll('#kb-type .tab').forEach(function(b){b.addEventListener('click',function(){kbset(null,b.getAttribute('data-t'));});});
+  }
   document.querySelectorAll('.hflight [data-w]').forEach(function(a){a.addEventListener('click',function(ev){
-    var f=$('cokframe');if(!f)return;ev.preventDefault();var w=a.getAttribute('data-w');
-    document.querySelectorAll('.cok .seg2 button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-w')===w);});
-    f.src='https://www.avionio.com/widget/en/cok/'+w+'?style=3';$('cok').scrollIntoView({behavior:'smooth',block:'start'});
+    if(!kbl)return;ev.preventDefault();kbset(a.getAttribute('data-w'));$('cok').scrollIntoView({behavior:'smooth',block:'start'});
   });});
   /* track a flight */
   var tf=$('track');

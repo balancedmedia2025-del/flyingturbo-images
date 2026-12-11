@@ -79,7 +79,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 .latest .track{display:inline-flex;white-space:nowrap;animation:ticker var(--dur,90s) linear infinite}
 .latest .items:hover .track{animation-play-state:paused}
 .latest .track a{margin-right:40px}
-.latest .track a:before{content:'✈ ';color:var(--turbo)}
+.latest .track a:before{content:'\2708  ';color:var(--turbo)}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* layout */
@@ -202,7 +202,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 .copy{border-top:1px solid #1f3352;padding:14px 20px;text-align:center;font:13px var(--en)}
 .section,.widget{margin:0}
 @media (max-width:600px){.logo-name{font-size:27px}.slide{aspect-ratio:16/10}.slide h2{font-size:18px}.slider .nav{display:none}.post-body{font-size:17px}.hsearch input{width:100%;max-width:none;flex:1}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*:not(.track){transition:none!important;animation:none!important}}
 ]]></b:skin>
 </head>
 <body expr:class='data:view.isHomepage ? &quot;is-home&quot; : &quot;&quot;'>

@@ -91,12 +91,20 @@ h1,h2,h3{margin:0;line-height:1.35}
 .kicker{font:700 12px var(--en);color:var(--sky2);text-transform:uppercase}
 .card h2,.card h3{font-size:18px;font-weight:600;line-height:1.45}
 .meta{font:13px var(--en);color:var(--muted)}
-.is-home .grid .card:first-child{grid-column:1/-1;background:var(--night);border-radius:16px;overflow:hidden;gap:0}
-.is-home .grid .card:first-child .thumb{border-radius:0;aspect-ratio:2/1}
-.is-home .grid .card:first-child .txt{padding:20px 24px 24px;display:flex;flex-direction:column;gap:10px}
-.is-home .grid .card:first-child h2{font-size:30px;font-weight:700;line-height:1.3}
-.is-home .grid .card:first-child a,.is-home .grid .card:first-child .kicker{color:#fff}
-.is-home .grid .card:first-child .meta{color:#9fb6d1}
+.slider{position:relative;border-radius:16px;overflow:hidden;background:var(--night);margin-bottom:28px}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:21/9;max-height:340px;display:block;color:#fff}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 30px;background:linear-gradient(transparent,rgba(6,18,36,.92))}
+.slide .kicker{color:#ffcf6b}
+.slide h2{font-size:22px;font-weight:700;line-height:1.35;margin:6px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.slider .nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:var(--night);font:700 20px var(--en);cursor:pointer}
+.slider .prev{left:10px}.slider .next{right:10px}
+.slider .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
+.slider .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45)}
+.slider .dots i.on{background:#fff;width:18px;border-radius:4px}
+.more-btn{display:block;margin:26px auto 0;background:var(--turbo);color:#fff;border:0;padding:13px 26px;border-radius:10px;font:700 15px var(--en);cursor:pointer}
 .card .txt{display:flex;flex-direction:column;gap:8px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:30px}
 .pager a{background:var(--ice);color:var(--sky2);padding:12px 18px;border-radius:10px;font:700 15px var(--en)}
@@ -186,7 +194,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 .site-footer ul{list-style:none;margin:0;padding:0;line-height:2}
 .copy{border-top:1px solid #1f3352;padding:14px 20px;text-align:center;font:13px var(--en)}
 .section,.widget{margin:0}
-@media (max-width:600px){.logo-name{font-size:27px}.is-home .grid .card:first-child h2{font-size:23px}.post-body{font-size:17px}.hsearch input{width:100%;max-width:none;flex:1}}
+@media (max-width:600px){.logo-name{font-size:27px}.slide{aspect-ratio:16/10}.slide h2{font-size:18px}.slider .nav{display:none}.post-body{font-size:17px}.hsearch input{width:100%;max-width:none;flex:1}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 ]]></b:skin>
 </head>
@@ -284,8 +292,10 @@ h1,h2,h3{margin:0;line-height:1.35}
 <b:if cond='data:view.isLabelSearch'><h1 class='sec-title'><data:view.search.label/></h1>
 <b:elseif cond='data:view.isSearch'/><h1 class='sec-title'>Search results</h1>
 <b:elseif cond='data:view.isHomepage'/><h1 style='position:absolute;left:-9999px'>Flying Turbo: aviation news in Malayalam</h1>
+<div class='slider' id='slider' aria-label='Top 10 latest news'><div class='slides' id='slides'/><button aria-label='Previous' class='nav prev' type='button'>&#8249;</button><button aria-label='Next' class='nav next' type='button'>&#8250;</button><div class='dots' id='dots'/></div>
+<h2 class='sec-title'>Latest news</h2>
 </b:if>
-<div class='grid'>
+<div class='grid' id='main-grid'>
 <b:loop values='data:posts' var='post'>
 <div class='card'>
 <a class='thumb' expr:aria-label='data:post.title' expr:href='data:post.url'>
@@ -301,6 +311,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 </div>
 </b:loop>
 </div>
+<b:if cond='data:view.isHomepage'><button class='more-btn' id='more-news' type='button'>More news</button></b:if>
 <div class='pager'>
 <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>← Newer</a><b:else/><span/></b:if>
 <b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>Older →</a></b:if>
@@ -434,6 +445,42 @@ h1,h2,h3{margin:0;line-height:1.35}
         var img=e.media$thumbnail?e.media$thumbnail.url.replace(/\/s\d+(-c)?\//,'/w600-h375-c/').replace(/=s\d+(-c)?$/,'=w600-h375-c'):'';
         return '<div class="card"><a class="thumb" href="'+u+'">'+(img?'<img loading="lazy" alt="" src="'+esc(img)+'"/>':'')+'</a><div class="txt"><h3><a href="'+u+'">'+t+'</a></h3></div></div>';
       }).join('');
+    });
+  });
+  /* top 10 slider + more news on the homepage */
+  function pimg(e,w,h){
+    if(e.media$thumbnail)return e.media$thumbnail.url.replace(/\/s\d+(-c)?\//,'/w'+w+'-h'+h+'-c/').replace(/=s\d+(-c)?$/,'=w'+w+'-h'+h+'-c');
+    var m=/<img[^>]+src=["']([^"']+)/i.exec((e.content&&e.content.$t)||'');return m?m[1]:'';
+  }
+  function plabel(e){return e.category&&e.category[0]?e.category[0].term:'News';}
+  function posts(start,n,cb){
+    fetch('/feeds/posts/default?alt=json&start-index='+start+'&max-results='+n).then(function(r){return r.json();})
+      .then(function(j){cb((j.feed&&j.feed.entry)||[]);}).catch(function(){cb([]);});
+  }
+  var sl=$('slides');
+  if(sl)posts(1,10,function(es){
+    if(!es.length){$('slider').style.display='none';return;}
+    sl.innerHTML=es.map(function(e){var img=pimg(e,1200,515);
+      return '<a class="slide" href="'+esc(link(e))+'">'+(img?'<img alt="" src="'+esc(img)+'"/>':'')+'<div class="cap"><span class="kicker">'+esc(plabel(e))+'</span><h2>'+esc(e.title.$t)+'</h2></div></a>';}).join('');
+    var dots=$('dots');dots.innerHTML=es.map(function(){return '<i></i>';}).join('');
+    var cur=0,n=es.length,timer;
+    function show(i){cur=(i+n)%n;sl.scrollTo({left:cur*sl.clientWidth});mark();}
+    function mark(){Array.prototype.forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===cur);});}
+    sl.addEventListener('scroll',function(){var i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==cur){cur=i;mark();}});
+    function auto(){clearInterval(timer);timer=setInterval(function(){show(cur+1);},5000);}
+    document.querySelector('.slider .prev').onclick=function(){show(cur-1);auto();};
+    document.querySelector('.slider .next').onclick=function(){show(cur+1);auto();};
+    sl.addEventListener('touchstart',function(){clearInterval(timer);},{passive:true});
+    sl.addEventListener('touchend',auto,{passive:true});
+    mark();auto();
+  });
+  var mb=$('more-news'),mg=$('main-grid');
+  if(mb&&mg)mb.addEventListener('click',function(){
+    var have=mg.querySelectorAll('.card').length;mb.textContent='Loading…';
+    posts(have+1,12,function(es){
+      mg.insertAdjacentHTML('beforeend',es.map(function(e){var img=pimg(e,800,500),u=esc(link(e));
+        return '<div class="card"><a class="thumb" href="'+u+'">'+(img?'<img loading="lazy" alt="" src="'+esc(img)+'"/>':'')+'</a><div class="txt"><span class="kicker">'+esc(plabel(e))+'</span><h2><a href="'+u+'">'+esc(e.title.$t)+'</a></h2></div></div>';}).join(''));
+      if(es.length<12)mb.style.display='none';else mb.textContent='More news';
     });
   });
   /* reading time on articles */

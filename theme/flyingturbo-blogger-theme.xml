@@ -187,7 +187,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 .kb-fl{grid-column:2;font:12px var(--en);color:#9fb6d1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kb-st{grid-row:1/3;grid-column:3;font:700 10.5px var(--en);padding:3px 6px;white-space:nowrap;border-radius:6px;background:#1d3557;color:#cfe3ff;text-align:center;max-width:96px}
 .kb-st.ok{background:rgba(46,204,113,.16);color:#5ee39a}.kb-st.warn{background:rgba(255,209,102,.16);color:#ffd166}.kb-st.bad{background:rgba(255,99,99,.18);color:#ff8a8a}
-.kb-row.kb-done{background:rgba(46,204,113,.05)}
+.kb-row.kb-done{opacity:.6}
 .kb-row.kb-done .kb-time{color:#8fa8c8}
 .kb-empty{padding:22px;text-align:center;font:14px var(--en);color:#9fb6d1}
 .cok #cokframe{display:block;width:100%;height:420px;border:0;border-radius:10px;background:#fff}
@@ -542,10 +542,11 @@ h1,h2,h3{margin:0;line-height:1.35}
     var today=now.getDate()+' '+now.toLocaleString('en-US',{month:'short'});
     function done(f){return /departed|landed|arrived|cancel/i.test(f.status||'');}
     function mins(f){var m=/^(\d+):(\d+)/.exec(f.time||'');if(!m)return 0;var v=+m[1]*60+ +m[2];var dd=(f.date||'').replace(/^0/,'');return dd===today?v:(v<nowMin-600?v+1440:v-1440);}
-    var list=all.filter(function(f){return !done(f)||mins(f)>=nowMin-120;});
+    var list=all.filter(function(f){return mins(f)>=nowMin-120;});
+    function past(f){var m=/(\d+):(\d+)\s*$/.exec(f.status||'');var t=m?(+m[1]*60+ +m[2]):mins(f);return done(f)||t<nowMin-10;}
     kbl.innerHTML=list.length?list.map(function(f){
       var cs=f.codeshare&&f.codeshare.length?' · also '+f.codeshare.join(', '):'';
-      return '<div class="kb-row'+(done(f)?' kb-done':'')+'"><span class="kb-time">'+esc(f.time)+'</span><span class="kb-city">'+esc(f.city)+'<small>'+esc(f.iata)+'</small></span><span class="kb-st '+kbst(f.status)+'">'+esc((f.status||'Scheduled').replace(/^Estimated\s*/,'Exp ').replace(/^Exp $/,'Expected').replace(/^Departed\s*/,'✓ Dep ').replace(/^Landed\s*/,'✓ Landed ').replace(/^Unknown$/,'No update').trim())+'</span><span class="kb-fl">'+esc(f.flight)+' · '+esc(f.airline)+esc(cs)+'</span></div>';
+      return '<div class="kb-row'+(past(f)?' kb-done':'')+'"><span class="kb-time">'+esc(f.time)+'</span><span class="kb-city">'+esc(f.city)+'<small>'+esc(f.iata)+'</small></span><span class="kb-st '+kbst(f.status)+'">'+esc((f.status||'Scheduled').replace(/^Estimated\s*/,'Exp ').replace(/^Exp $/,'Expected').replace(/^Departed\s*/,'✓ Dep ').replace(/^Landed\s*/,'✓ Landed ').replace(/^Unknown$/,'No update').trim())+'</span><span class="kb-fl">'+esc(f.flight)+' · '+esc(f.airline)+esc(cs)+'</span></div>';
     }).join(''):'<div class="kb-empty">No '+(KB.type==='domestic'?'domestic':'international')+' '+KB.kind+' in the next few hours.</div>';
     var first=kbl.querySelector('.kb-row:not(.kb-done)');kbl.scrollTop=first?Math.max(0,first.offsetTop-kbl.offsetTop-2*58):0;
     var u=$('kb-upd');if(u&&d.updated)u.textContent='Updated '+new Date(d.updated*1000).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+' IST · Data: Avionio · refreshes every 15 min';

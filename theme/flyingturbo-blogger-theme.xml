@@ -62,7 +62,14 @@ h1,h2,h3{margin:0;line-height:1.35}
 .logo-name{font:italic 800 34px/1 var(--en);letter-spacing:-.5px;display:block}
 .logo-name b{color:var(--night)}
 .logo-tag{font:14px var(--en);color:#e3f0ff;display:block;margin-top:5px}
-.hsearch{display:flex;gap:10px;flex-wrap:wrap}
+.hsearch{display:flex;gap:10px;flex-wrap:wrap;flex:1 1 320px;justify-content:center}
+.hflight{flex:0 0 auto;background:var(--night);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;min-width:250px}
+.hflight .hf-title{display:flex;align-items:center;gap:8px;color:#fff;font:700 14px var(--en)}
+.hflight .dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 0 3px #2ecc7133;flex:none}
+.hflight .hf-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hflight .hf-row a{display:flex;align-items:center;justify-content:center;min-height:32px;border-radius:8px;background:#fff;color:var(--night);font:700 13px var(--en)}
+.hflight .hf-row a:hover{background:#ffd166}
+.hflight .hf-sub{font:12px var(--en);color:#9fb6d1;text-align:center}
 .hsearch input{width:260px;max-width:62vw;height:44px;border:0;border-radius:10px;padding:0 14px;font:16px var(--en)}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--turbo);color:#fff;font:700 15px var(--en);cursor:pointer}
 .btn:hover{background:#e85a0c;color:#fff}
@@ -201,7 +208,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 .site-footer ul{list-style:none;margin:0;padding:0;line-height:2}
 .copy{border-top:1px solid #1f3352;padding:14px 20px;text-align:center;font:13px var(--en)}
 .section,.widget{margin:0}
-@media (max-width:600px){.logo-name{font-size:27px}.slide{aspect-ratio:16/10}.slide h2{font-size:18px}.slider .nav{display:none}.post-body{font-size:17px}.hsearch input{width:100%;max-width:none;flex:1}}
+@media (max-width:600px){.logo-name{font-size:27px}.slide{aspect-ratio:16/10}.slide h2{font-size:18px}.slider .nav{display:none}.post-body{font-size:17px}.hsearch input{width:100%;max-width:none;flex:1}.hflight{flex:1 1 100%;min-width:0}}
 @media (prefers-reduced-motion:reduce){*:not(.track){transition:none!important;animation:none!important}}
 ]]></b:skin>
 </head>
@@ -223,6 +230,11 @@ h1,h2,h3{margin:0;line-height:1.35}
 <input id='hq' name='q' placeholder='Search flights, airlines, airports…' type='search'/>
 <a class='btn' href='#follow'>Follow</a>
 </form>
+<div class='hflight'>
+<a class='hf-title' href='/p/kochi-flight-status.html'><span class='dot'/>Kochi Airport flight status</a>
+<div class='hf-row'><a data-w='departures' href='/p/kochi-flight-status.html'>Departures</a><a data-w='arrivals' href='/p/kochi-flight-status.html#arrivals'>Arrivals</a></div>
+<span class='hf-sub'>Domestic · T1  |  International · T3</span>
+</div>
 </div>
 <nav aria-label='Main menu' class='menu'><div class='wrap'>
 <a expr:href='data:blog.homepageUrl'>Home</a>
@@ -344,20 +356,8 @@ h1,h2,h3{margin:0;line-height:1.35}
 
 <aside class='sidebar'>
 <div class='box dark cok' id='cok'>
-<div class='title'>Kochi Airport flight status</div>
-<div aria-label='Flight type' class='tabs' role='tablist'>
-<button aria-selected='true' class='tab on' data-t='dom' role='tab' type='button'>Domestic · T1</button>
-<button aria-selected='false' class='tab' data-t='intl' role='tab' type='button'>International · T3</button>
-</div>
-<div class='pane' data-p='dom'>
-<p>Bengaluru, Delhi, Mumbai, Chennai, Hyderabad and other Indian cities. Domestic flights use Terminal 1.</p>
-<div class='go'><a href='/p/kochi-flight-status.html'>Departures</a><a href='/p/kochi-flight-status.html#arrivals'>Arrivals</a></div>
-</div>
-<div class='pane' data-p='intl' hidden='hidden'>
-<p>Dubai, Abu Dhabi, Sharjah, Doha, Muscat, Riyadh, Singapore and more. International flights use Terminal 3.</p>
-<div class='go'><a href='/p/kochi-flight-status.html'>Departures</a><a href='/p/kochi-flight-status.html#arrivals'>Arrivals</a></div>
-</div>
-<div class='live'><div class='lt'><span class='dot'/>Live now at Kochi</div>
+<div class='title'>Live now at Kochi</div>
+<div class='live'>
 <div class='seg2'><button class='on' data-w='departures' type='button'>Departures</button><button data-w='arrivals' type='button'>Arrivals</button></div>
 <iframe id='cokframe' loading='lazy' src='https://www.avionio.com/widget/en/cok/departures?style=3' title='Kochi Airport live flights'/>
 <small class='tip'>Live data: <a href='https://www.avionio.com/' rel='noopener' style='color:#ffd166' target='_blank'>Avionio</a> · updates automatically</small></div>
@@ -506,6 +506,11 @@ h1,h2,h3{margin:0;line-height:1.35}
   document.querySelectorAll('.cok .seg2 button').forEach(function(b){b.addEventListener('click',function(){
     document.querySelectorAll('.cok .seg2 button').forEach(function(x){x.classList.toggle('on',x===b);});
     var f=$('cokframe');if(f)f.src='https://www.avionio.com/widget/en/cok/'+b.getAttribute('data-w')+'?style=3';
+  });});
+  document.querySelectorAll('.hflight [data-w]').forEach(function(a){a.addEventListener('click',function(ev){
+    var f=$('cokframe');if(!f)return;ev.preventDefault();var w=a.getAttribute('data-w');
+    document.querySelectorAll('.cok .seg2 button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-w')===w);});
+    f.src='https://www.avionio.com/widget/en/cok/'+w+'?style=3';$('cok').scrollIntoView({behavior:'smooth',block:'start'});
   });});
   /* track a flight */
   var tf=$('track');

@@ -192,6 +192,9 @@ h1,h2,h3{margin:0;line-height:1.35}
 .bk-err{font:13px var(--en);color:#ff8a8a;min-height:0;margin-bottom:4px}
 .bk-go{height:38px;width:100%;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:transparent;color:#fff;font:600 13px var(--en);cursor:pointer;margin-bottom:6px}
 .bk-go.main{height:42px;border:0;background:var(--turbo);font-size:14px}
+.bk .bk-go{display:flex!important;align-items:center;justify-content:center;padding:0 8px!important;text-align:center;line-height:1}
+.bk .bk-go.main{height:42px!important;min-height:0!important}
+.bk .bk-2 .bk-go{height:38px!important;min-height:0!important}
 .bk-go:hover{background:#fff;color:#0a1a30}.bk-go.main:hover{background:#ff8540;color:#fff}
 .gta-card{background:#0f2440;border-radius:10px;padding:10px 12px;margin-bottom:8px}
 .gta-h{display:flex;align-items:center;gap:8px;font:700 14px var(--en);color:#fff}

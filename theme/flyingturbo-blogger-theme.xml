@@ -275,7 +275,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 <div class='crumb'><a expr:href='data:blog.homepageUrl'>Home</a><b:if cond='data:post.labels'> › <a expr:href='data:post.labels.first.url'><data:post.labels.first.name/></a></b:if></div>
 <h1><data:post.title/></h1>
 <b:if cond='data:view.isPost'>
-<div class='meta byline'><span>By <a href='/p/about-us.html' rel='author'>Kevin Abraham Thomas</a></span><span><data:post.date/></span><span id='readtime'/></div>
+<div class='meta byline'><span>By <a href='/p/about-us.html' rel='author'>Flying Turbo</a></span><span><data:post.date/></span><span id='readtime'/></div>
 </b:if>
 <div class='post-body' id='post-body'><data:post.body/></div>
 <b:if cond='data:view.isPost'>
@@ -285,13 +285,13 @@ h1,h2,h3{margin:0;line-height:1.35}
 <a class='x' expr:href='&quot;https://twitter.com/intent/tweet?url=&quot; + data:post.url.canonical' rel='noopener' target='_blank'>X</a>
 </div>
 <div class='author-box'>
-<span aria-hidden='true' class='author-pic'>KT</span>
-<div><span class='author-lbl'>Written by</span><strong class='author-name'><a href='/p/about-us.html' rel='author'>Kevin Abraham Thomas</a></strong><span class='author-role'>Founder &amp; Editor, Flying Turbo</span>
-<p class='author-about'>Kevin covers airlines, airports and aviation news for Malayali travellers in Kerala and the Gulf. Flight updates, route news and reviews, written in Malayalam.</p></div>
+<img alt='' class='author-pic' src='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/flyingturbo-logo-96.png' style='background:#fff;object-fit:contain;padding:4px'/>
+<div><span class='author-lbl'>Written by</span><strong class='author-name'><a href='/p/about-us.html' rel='author'>Flying Turbo</a></strong><span class='author-role'>Aviation news desk, Kochi</span>
+<p class='author-about'>Flying Turbo covers airlines, airports and aviation news for Malayali travellers in Kerala and the Gulf. Flight updates, route news and reviews, written in Malayalam.</p></div>
 </div>
 <b:if cond='data:post.labels'><div class='tags'><b:loop values='data:post.labels' var='label'><a expr:href='data:label.url' rel='tag'><data:label.name/></a></b:loop></div></b:if>
 <div class='comments'><b:include data='post' name='commentPicker'/></div>
-<script type='application/ld+json'>{"@context":"https://schema.org","@type":"NewsArticle","headline":"<data:post.title.jsonEscaped/>","datePublished":"<data:post.date.iso8601.jsonEscaped/>","dateModified":"<data:post.lastUpdated.iso8601.jsonEscaped/>","mainEntityOfPage":"<data:post.url.canonical.jsonEscaped/>","inLanguage":"ml","description":"<data:view.description.jsonEscaped/>","author":{"@type":"Person","name":"Kevin Abraham Thomas","url":"https://www.flyingturbo.com/p/about-us.html","jobTitle":"Founder and Editor"},"publisher":{"@type":"NewsMediaOrganization","name":"Flying Turbo","url":"https://www.flyingturbo.com/","logo":{"@type":"ImageObject","url":"https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/flyingturbo-logo-square.png","width":512,"height":512}}<b:if cond='data:post.featuredImage'>,"image":["<data:post.featuredImage.jsonEscaped/>"]</b:if>}</script>
+<script type='application/ld+json'>{"@context":"https://schema.org","@type":"NewsArticle","headline":"<data:post.title.jsonEscaped/>","datePublished":"<data:post.date.iso8601.jsonEscaped/>","dateModified":"<data:post.lastUpdated.iso8601.jsonEscaped/>","mainEntityOfPage":"<data:post.url.canonical.jsonEscaped/>","inLanguage":"ml","description":"<data:view.description.jsonEscaped/>","author":{"@type":"Organization","name":"Flying Turbo","url":"https://www.flyingturbo.com/p/about-us.html"},"publisher":{"@type":"NewsMediaOrganization","name":"Flying Turbo","url":"https://www.flyingturbo.com/","logo":{"@type":"ImageObject","url":"https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/flyingturbo-logo-square.png","width":512,"height":512}}<b:if cond='data:post.featuredImage'>,"image":["<data:post.featuredImage.jsonEscaped/>"]</b:if>}</script>
 </b:if>
 </article>
 </b:loop>

@@ -59,7 +59,12 @@ h1,h2,h3{margin:0;line-height:1.35}
 /* top bar */
 .topbar{background:var(--night);color:#cfe3ff;font:13px var(--en)}
 .topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
-.topbar a{color:#cfe3ff}.topbar .soc{display:flex;gap:16px;flex-wrap:wrap}
+.topbar a{color:#cfe3ff}
+.topbar .lang{display:inline-flex;align-items:center;gap:7px;margin-left:auto}
+.topbar .lang svg{width:15px;height:15px;color:#ffd166}
+.topbar .lang a{padding:1px 8px;border:1px solid rgba(255,255,255,.25);border-radius:20px;font-weight:600}
+.topbar .lang a:hover{background:#fff;color:#0a1a30}
+.topbar #clock{font-variant-numeric:tabular-nums;color:#fff;font-weight:600}.topbar .soc{display:flex;gap:16px;flex-wrap:wrap}
 /* header */
 .site-header{background:var(--sky);color:#fff}
 .site-header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:9px;padding-bottom:9px}
@@ -289,6 +294,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 
 <div class='topbar'><div class='wrap'>
 <span id='today'>Flying Turbo</span>
+<span class='lang'><svg aria-hidden='true' viewBox='0 0 24 24'><circle cx='12' cy='12' r='9.5' fill='none' stroke='currentColor' stroke-width='1.6'/><path d='M2.5 12h19M12 2.5c2.6 2.8 4 6 4 9.5s-1.4 6.7-4 9.5c-2.6-2.8-4-6-4-9.5s1.4-6.7 4-9.5z' fill='none' stroke='currentColor' stroke-width='1.6'/></svg><span>Also read in</span><a href='#' id='tr-en' rel='noopener'>English</a><a href='#' id='tr-hi' lang='hi' rel='noopener'>हिन्दी</a></span>
 <span class='soc'><a href='#' id='l-yt' rel='noopener' target='_blank'>YouTube</a><a href='#' id='l-ig' rel='noopener' target='_blank'>Instagram</a><a href='#' id='l-fb' rel='noopener' target='_blank'>Facebook</a><a href='https://www.turbodriveindia.com/' rel='noopener' target='_blank'>TurboDrive India</a></span>
 </div></div>
 
@@ -536,6 +542,11 @@ h1,h2,h3{margin:0;line-height:1.35}
 
   var d=new Date();
   if($('today'))$('today').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  (function(){var t=$('today');if(!t)return;var c=document.createElement('span');c.id='clock';t.appendChild(document.createTextNode(' · '));t.appendChild(c);
+    function tick(){c.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Kolkata'})+' IST';}tick();setInterval(tick,15000);})();
+  (function(){var h=location.host.replace(/\./g,'-')+'.translate.goog';if(/translate\.goog$/.test(location.host)){var l=document.querySelector('.topbar .lang');if(l)l.style.display='none';return;}
+    function tr(code){return 'https://'+h+location.pathname+'?_x_tr_sl=ml&_x_tr_tl='+code+'&_x_tr_hl='+code+'&_x_tr_pto=wapp';}
+    if($('tr-en'))$('tr-en').href=tr('en');if($('tr-hi'))$('tr-hi').href=tr('hi');})();
   if($('yr'))$('yr').textContent=d.getFullYear();
 
   var path=location.pathname;

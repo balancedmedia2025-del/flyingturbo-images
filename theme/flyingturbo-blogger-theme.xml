@@ -178,6 +178,15 @@ h1,h2,h3{margin:0;line-height:1.35}
 .cok .seg2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#132a47;padding:3px;border-radius:10px;margin-bottom:8px}
 .cok .seg2 button{min-height:40px;border:0;border-radius:8px;background:transparent;color:#cfe3ff;font:700 13px var(--en);cursor:pointer}
 .cok .seg2 button.on{background:#fff;color:var(--night)}
+.gta-card{background:#0f2440;border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.gta-h{display:flex;align-items:center;gap:8px;font:700 14px var(--en);color:#fff}
+.gta-i{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:#ffd166;color:#0a1a30;font:800 11px var(--en)}
+.gta p{margin:5px 0 0;font:12px/1.5 var(--en);color:#9fb6d1}
+.gta-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.gta-tags span{font:600 11px var(--en);background:rgba(255,209,102,.16);color:#ffd166;padding:3px 8px;border-radius:6px}
+.gta table{width:100%;border-collapse:collapse;margin-top:6px;font:12px var(--en);color:#cfe3ff}
+.gta td{padding:3px 0}.gta td+td{text-align:right;color:#fff;white-space:nowrap;padding-left:8px}
+.gta em{font-style:normal;color:#5ee39a}
 .kb-list{position:relative;max-height:430px;overflow-y:auto;border-radius:10px;background:#0f2440}
 .kb-row{display:grid;grid-template-columns:42px 1fr auto;gap:1px 8px;padding:8px 10px;border-bottom:1px solid #1d3557;align-items:center}
 .kb-row:last-child{border-bottom:0}
@@ -397,6 +406,24 @@ h1,h2,h3{margin:0;line-height:1.35}
 <button class='btn wa-btn' id='fsend' type='button'>Send to family on WhatsApp</button>
 </form>
 <small>Live status opens on Flightradar24. Always confirm with your airline. <a href='/p/kochi-flight-status.html' style='color:#ffd166'>More Kochi flight info →</a></small>
+</div>
+
+<div class='box dark gta' id='getting-there'>
+<div class='title'>Getting to Kochi Airport</div>
+<div class='gta-card'>
+<div class='gta-h'><span class='gta-i' aria-hidden='true'>M</span>Kochi Metro + airport bus</div>
+<p>No metro station at the airport. Take the metro to Aluva (trains 6 am to 10 pm), then the KMRL AC feeder bus to the terminals.</p>
+<div class='gta-tags'><span>Every 30 to 45 min</span><span>About ₹60 to ₹80</span></div>
+</div>
+<div class='gta-card'>
+<div class='gta-h'><span class='gta-i' aria-hidden='true'>B</span>KSRTC buses</div>
+<table><tr><td>Ernakulam (AC low-floor, via Aluva)</td><td>~₹76</td></tr><tr><td>Angamaly</td><td>~₹43</td></tr><tr><td>Long-distance (TVM, Kozhikode)</td><td>Athani / Airport Jn</td></tr></table>
+</div>
+<div class='gta-card'>
+<div class='gta-h'><span class='gta-i' aria-hidden='true'>R</span>Nearest railway stations</div>
+<table><tr><td>Angamaly (AFK) <em>nearest</em></td><td>5 to 9 km</td></tr><tr><td>Aluva (AWY)</td><td>14 km</td></tr><tr><td>Ernakulam city</td><td>~30 km</td></tr></table>
+</div>
+<small>Timings and fares change. Check with KSRTC or Kochi Metro before you travel.</small>
 </div>
 
 <div class='box orange' id='follow'>

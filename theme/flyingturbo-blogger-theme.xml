@@ -48,7 +48,7 @@
    Colours: sky #1e88e5, deep sky #1565c0, night #0a1a2f, turbo orange #ff6b1a */
 @font-face{font-family:'Rachana';src:url('https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/fonts/rachana-regular.woff') format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:'Rachana';src:url('https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/fonts/rachana-bold.woff') format('woff');font-weight:600 800;font-display:swap}
-:root{--sky:#1e88e5;--sky2:#1565c0;--night:#0a1a2f;--turbo:#ff6b1a;--ice:#e3f0ff;--line:#d6e4f5;--muted:#5a6b80;--en:'Inter',system-ui,sans-serif;--ml:'Rachana','Noto Sans Malayalam','Inter',system-ui,sans-serif}
+:root{--sky:#1e88e5;--sky2:#1565c0;--night:#0a1a2f;--turbo:#ff6b1a;--ice:#e3f0ff;--line:#d6e4f5;--muted:#5a6b80;--en:'Rachana','Inter',system-ui,sans-serif;--ml:'Rachana','Noto Sans Malayalam','Inter',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--night);font:16px/1.65 var(--ml);overflow-x:hidden}
 a{color:var(--night);text-decoration:none}a:hover{color:var(--sky2)}

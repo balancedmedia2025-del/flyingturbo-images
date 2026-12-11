@@ -176,13 +176,13 @@ h1,h2,h3{margin:0;line-height:1.35}
 .cok .seg2 button{min-height:40px;border:0;border-radius:8px;background:transparent;color:#cfe3ff;font:700 13px var(--en);cursor:pointer}
 .cok .seg2 button.on{background:#fff;color:var(--night)}
 .kb-list{max-height:430px;overflow-y:auto;border-radius:10px;background:#0f2440}
-.kb-row{display:grid;grid-template-columns:46px 1fr auto;gap:2px 10px;padding:9px 12px;border-bottom:1px solid #1d3557;align-items:center}
+.kb-row{display:grid;grid-template-columns:42px 1fr auto;gap:1px 8px;padding:8px 10px;border-bottom:1px solid #1d3557;align-items:center}
 .kb-row:last-child{border-bottom:0}
 .kb-time{font:700 15px var(--en);color:#fff}
-.kb-city{font:700 14px var(--en);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kb-city{font:700 14px/1.3 var(--en);color:#fff}
 .kb-city small{display:inline;margin:0 0 0 4px;font:600 11px var(--en);color:#8fa8c8}
 .kb-fl{grid-column:2;font:12px var(--en);color:#9fb6d1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kb-st{grid-row:1/3;grid-column:3;font:700 11px var(--en);padding:4px 8px;border-radius:6px;background:#1d3557;color:#cfe3ff;text-align:center;max-width:96px}
+.kb-st{grid-row:1/3;grid-column:3;font:700 10.5px var(--en);padding:3px 6px;white-space:nowrap;border-radius:6px;background:#1d3557;color:#cfe3ff;text-align:center;max-width:96px}
 .kb-st.ok{background:rgba(46,204,113,.16);color:#5ee39a}.kb-st.warn{background:rgba(255,209,102,.16);color:#ffd166}.kb-st.bad{background:rgba(255,99,99,.18);color:#ff8a8a}
 .kb-empty{padding:22px;text-align:center;font:14px var(--en);color:#9fb6d1}
 .cok #cokframe{display:block;width:100%;height:420px;border:0;border-radius:10px;background:#fff}
@@ -535,7 +535,7 @@ h1,h2,h3{margin:0;line-height:1.35}
     var list=(d[KB.kind]||{})[KB.type]||[];
     kbl.innerHTML=list.length?list.map(function(f){
       var cs=f.codeshare&&f.codeshare.length?' · also '+f.codeshare.join(', '):'';
-      return '<div class="kb-row"><span class="kb-time">'+esc(f.time)+'</span><span class="kb-city">'+(KB.kind==='departures'?'To ':'From ')+esc(f.city)+'<small>'+esc(f.iata)+'</small></span><span class="kb-st '+kbst(f.status)+'">'+esc(f.status||'Scheduled')+'</span><span class="kb-fl">'+esc(f.flight)+' · '+esc(f.airline)+esc(cs)+'</span></div>';
+      return '<div class="kb-row"><span class="kb-time">'+esc(f.time)+'</span><span class="kb-city">'+esc(f.city)+'<small>'+esc(f.iata)+'</small></span><span class="kb-st '+kbst(f.status)+'">'+esc((f.status||'Scheduled').replace(/^Estimated\s*/,'Exp ').replace(/^Exp $/,'Expected').replace(/^Departed\s*/,'Dep ').replace(/^Landed\s*/,'Landed ').trim())+'</span><span class="kb-fl">'+esc(f.flight)+' · '+esc(f.airline)+esc(cs)+'</span></div>';
     }).join(''):'<div class="kb-empty">No '+(KB.type==='domestic'?'domestic':'international')+' '+KB.kind+' in the next few hours.</div>';
     var u=$('kb-upd');if(u&&d.updated)u.textContent='Updated '+new Date(d.updated*1000).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+' IST · Data: Avionio · refreshes every 15 min';
   }

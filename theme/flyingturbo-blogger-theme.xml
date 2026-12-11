@@ -383,7 +383,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 <b:elseif cond='data:view.isSearch'/><h1 class='sec-title'>Search results</h1>
 <b:elseif cond='data:view.isHomepage'/><h1 style='position:absolute;left:-9999px'>Flying Turbo: aviation news in Malayalam</h1>
 <div class='bk bk-bar' id='book'>
-<div class='bk-top'><strong>Book flights</strong><div class='bk-seg' id='bk-trip'><button class='on' data-v='one' type='button'>One way</button><button data-v='ret' type='button'>Return</button></div><span class='bk-note'>Opens Google Flights, Skyscanner or MakeMyTrip</span></div>
+<div class='bk-top'><strong>Book flights</strong><div class='bk-seg' id='bk-trip'><button class='on' data-v='one' type='button'>One way</button><button data-v='ret' type='button'>Return</button></div></div>
 <div class='bk-row'>
 <label>From<select id='bk-from'><option selected="selected" value='COK'>Kochi (COK)</option><option value='TRV'>Thiruvananthapuram (TRV)</option><option value='CCJ'>Kozhikode (CCJ)</option><option value='CNN'>Kannur (CNN)</option><option value='DXB'>Dubai (DXB)</option><option value='AUH'>Abu Dhabi (AUH)</option><option value='SHJ'>Sharjah (SHJ)</option><option value='DOH'>Doha (DOH)</option><option value='MCT'>Muscat (MCT)</option><option value='BAH'>Bahrain (BAH)</option><option value='KWI'>Kuwait (KWI)</option><option value='RUH'>Riyadh (RUH)</option><option value='JED'>Jeddah (JED)</option><option value='DMM'>Dammam (DMM)</option><option value='BLR'>Bengaluru (BLR)</option><option value='BOM'>Mumbai (BOM)</option><option value='DEL'>Delhi (DEL)</option><option value='MAA'>Chennai (MAA)</option><option value='HYD'>Hyderabad (HYD)</option><option value='SIN'>Singapore (SIN)</option><option value='KUL'>Kuala Lumpur (KUL)</option><option value='LHR'>London (LHR)</option></select></label>
 <button aria-label='Swap from and to' class='bk-swap' id='bk-swap' type='button'>&#8646;</button>
@@ -393,7 +393,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 <label class='bk-pax'>Travellers<select id='bk-pax'><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
 <button class='bk-go main' data-s='g' type='button'>Search</button>
 </div>
-<div class='bk-foot'><span class='bk-err' id='bk-err'/><span>Also on <button class='bk-go link' data-s='s' type='button'>Skyscanner</button> · <button class='bk-go link' data-s='m' type='button'>MakeMyTrip</button></span></div>
+<div class='bk-foot'><span class='bk-err' id='bk-err'/><span>Results open on Google Flights</span></div>
 </div>
 <div class='slider' id='slider' aria-label='Top 10 latest news'><div class='slides' id='slides'/><button aria-label='Previous' class='nav prev' type='button'>&#8249;</button><button aria-label='Next' class='nav next' type='button'>&#8250;</button><div class='dots' id='dots'/></div>
 <h2 class='sec-title'>Latest news</h2>

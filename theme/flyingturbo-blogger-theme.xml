@@ -551,7 +551,7 @@ h1,h2,h3{margin:0;line-height:1.35}
       if(ftime(f)<nowMin-15)return '~ '+(KB.kind==='arrivals'?'Arrived ':'Departed ')+hm(ftime(f));
       return st.replace(/^Estimated\s*/,'Exp ').replace(/^Exp $/,'Expected').replace(/^Unknown$/,'No update').trim();
     }
-    function past(f){var m=/(\d+):(\d+)\s*$/.exec(f.status||'');var t=m?(+m[1]*60+ +m[2]):mins(f);return done(f)||t<nowMin-10;}
+    function past(f){var m=/(\d+):(\d+)\s*$/.exec(f.status||'');var t=m?(+m[1]*60+ +m[2]):mins(f);return done(f)||t<nowMin-15;}
     kbl.innerHTML=list.length?list.map(function(f){
       var cs=f.codeshare&&f.codeshare.length?' · also '+f.codeshare.join(', '):'';
       return '<div class="kb-row'+(past(f)?' kb-done':'')+'"><span class="kb-time">'+esc(f.time)+'</span><span class="kb-city">'+esc(f.city)+'<small>'+esc(f.iata)+'</small></span><span class="kb-st '+kbst(label(f))+'">'+esc(label(f))+'</span><span class="kb-fl">'+esc(f.flight)+' · '+esc(f.airline)+esc(cs)+'</span></div>';

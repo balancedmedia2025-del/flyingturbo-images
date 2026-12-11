@@ -13,6 +13,8 @@
 <meta expr:content='data:view.description.escaped' name='description'/>
 <meta expr:content='data:view.description.escaped' property='og:description'/>
 </b:if>
+<link href='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/favicon.png' rel='icon' sizes='96x96' type='image/png'/>
+<link href='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/flyingturbo-logo-512.png' rel='icon' sizes='512x512' type='image/png'/>
 <link href='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/logo/flyingturbo-logo-512.png' rel='apple-touch-icon'/>
 <b:if cond='data:view.isHomepage'>
 <title><data:blog.title/> | Aviation news, flight updates and reviews in Malayalam</title>
@@ -79,7 +81,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 .latest .track a{margin-right:40px}
 .latest .track a:before{content:'✈ ';color:var(--turbo)}
 @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.latest .track{animation:none}}
+
 /* layout */
 .main{display:flex;flex-wrap:wrap;gap:28px;padding-top:28px;padding-bottom:44px}
 .content{flex:999 1 620px}

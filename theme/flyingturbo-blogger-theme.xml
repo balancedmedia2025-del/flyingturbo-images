@@ -47,7 +47,7 @@
    Colours: sky #1e88e5, deep sky #1565c0, night #0a1a2f, turbo orange #ff6b1a */
 :root{--sky:#1e88e5;--sky2:#1565c0;--night:#0a1a2f;--turbo:#ff6b1a;--ice:#e3f0ff;--line:#d6e4f5;--muted:#5a6b80;--en:'Rachana','Noto Serif Malayalam','Inter',sans-serif;--ml:'Rachana','Noto Serif Malayalam',serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--night);font:16px/1.65 var(--ml);overflow-x:hidden}
+body{margin:0;background:#EEF4FB;color:var(--night);font:16px/1.65 var(--ml);overflow-x:hidden}
 a{color:var(--night);text-decoration:none}a:hover{color:var(--sky2)}
 img{max-width:100%;height:auto}
 h1,h2,h3{margin:0;line-height:1.35}
@@ -118,7 +118,8 @@ h1,h2,h3{margin:0;line-height:1.35}
 .sec-title:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--turbo)}
 /* post list */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px 20px}
-.card{display:flex;flex-direction:column;gap:9px}
+.card{display:flex;flex-direction:column;gap:9px;background:#fff;border-radius:14px;padding:8px 8px 14px;box-shadow:0 1px 3px rgba(10,26,47,.08)}
+.card .txt{padding:0 6px}
 .card .thumb{display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--ice)}
 .card .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .card .thumb.empty{display:flex;align-items:center;justify-content:center}
@@ -150,7 +151,8 @@ h1,h2,h3{margin:0;line-height:1.35}
 .mini h3{font-size:17px;font-weight:600;line-height:1.45}
 .plain{margin-top:30px}
 /* article */
-.post{max-width:780px}
+.post{max-width:780px;background:#fff;border-radius:16px;padding:22px 26px;box-shadow:0 1px 3px rgba(10,26,47,.08)}
+@media(max-width:600px){.post{padding:16px 14px;border-radius:12px}}
 .crumb{font:13px var(--en);color:var(--muted);margin-bottom:10px}.crumb a{color:var(--sky2)}
 .post h1{font-size:clamp(26px,4vw,36px);font-weight:700;line-height:1.3}
 .post .meta{margin:12px 0 20px;display:flex;flex-wrap:wrap;gap:6px 16px}
@@ -168,7 +170,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 .share a{padding:10px 16px;border-radius:10px;font:700 14px var(--en);color:#fff}
 .share .wa{background:#1a8d48}.share .fb{background:#1565c0}.share .x{background:var(--night)}
 /* sidebar boxes */
-.box{border:1px solid var(--line);border-radius:16px;padding:20px}
+.box{border:1px solid var(--line);border-radius:16px;padding:20px;background:#fff}
 .box h2,.box .title{font:700 20px var(--en);margin:0 0 12px}
 .dark{background:var(--night);color:#fff;border:0}
 .dark label{font:13px var(--en);color:#cfe3ff;display:block;margin-bottom:6px}

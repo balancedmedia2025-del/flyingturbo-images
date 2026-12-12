@@ -708,9 +708,10 @@ h1,h2,h3{margin:0;line-height:1.35}
     var TOP=['COK','TRV','CCJ','CNN','DXB','AUH','SHJ','DOH','MCT','BAH','KWI','RUH','JED','DMM','BLR','BOM','DEL','MAA','HYD','SIN','KUL','LHR'];
     function norm(x){return (x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
     function find(q){q=norm(q).trim();if(!q){return TOP.map(function(c){return AP.filter(function(a){return a[0]===c;})[0];}).filter(Boolean);}
-      var out=[];AP.forEach(function(a){var c=a[0].toLowerCase(),city=norm(a[1]),nm=norm(a[2]),sc=-1;
-        if(c===q)sc=100;else if(city.indexOf(q)===0)sc=60;else if(nm.indexOf(q)===0)sc=50;else if(city.indexOf(q)>0)sc=30;else if(nm.indexOf(q)>0)sc=20;
-        if(sc>=0){if(TOP.indexOf(a[0])>-1)sc+=15;if(/international/i.test(a[2]))sc+=5;out.push([sc,a]);}});
+      var out=[];AP.forEach(function(a){var c=a[0].toLowerCase(),city=norm(a[1]),nm=norm(a[2]),w=norm(a[4]).split(' '),sc=-1,
+          stx=w.indexOf(q)>-1,stp=q.length>=4&&w.some(function(x){return x.indexOf(q)===0;});
+        if(city===q||city.indexOf(q+' (')===0)sc=85;else if(c===q)sc=78;else if(stx)sc=75;else if(city.indexOf(q)===0)sc=65;else if(stp)sc=55;else if(nm.indexOf(q)===0)sc=50;else if(city.indexOf(q)>0)sc=30;else if(nm.indexOf(q)>0)sc=20;
+        if(sc>=0){if(a[3]==='IN')sc+=20;if(TOP.indexOf(a[0])>-1)sc+=15;if(/international/i.test(a[2]))sc+=5;out.push([sc,a]);}});
       return out.sort(function(x,y){return y[0]-x[0];}).slice(0,8).map(function(x){return x[1];});}
     bk.querySelectorAll('.bk-q').forEach(function(q){
       var hid=$(q.getAttribute('data-for')),box=q.parentNode.querySelector('.bk-sug'),items=[],act=-1;

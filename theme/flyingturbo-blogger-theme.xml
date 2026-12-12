@@ -204,6 +204,14 @@ h1,h2,h3{margin:0;line-height:1.35}
 .bk .bk-go.main{height:42px!important;min-height:0!important}
 .bk .bk-2 .bk-go{height:38px!important;min-height:0!important}
 .bk-go:hover{background:#fff;color:#0a1a30}.bk-go.main:hover{background:#ff8540;color:#fff}
+.bk-ac{position:relative}
+.bk .bk-q{text-transform:none}
+.bk-sug{display:none;position:absolute;left:0;top:100%;z-index:60;min-width:280px;max-width:360px;margin-top:4px;background:#fff;border-radius:10px;box-shadow:0 10px 28px rgba(6,18,36,.3);overflow:hidden}
+.bk-sug.open{display:block}
+.bk-opt{display:block;padding:8px 12px;font:13px var(--en);color:#0a1a30;cursor:pointer;border-bottom:1px solid #eef2f7}
+.bk-opt small{display:block;margin:2px 0 0;font:11px var(--en);color:#5a6b80;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-opt:hover,.bk-opt.on{background:#e8f2ff}
+.bk-none{display:block;padding:10px 12px;font:13px var(--en);color:#5a6b80}
 .bk-bar{background:var(--night);border-radius:16px;padding:12px 14px;margin-bottom:16px;color:#fff}
 .bk-bar .bk-top{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
 .bk-bar .bk-top strong{font:700 16px var(--en)}
@@ -408,15 +416,15 @@ h1,h2,h3{margin:0;line-height:1.35}
 <div class='bk bk-bar' id='book'>
 <div class='bk-top'><strong>Book flights</strong><div class='bk-seg' id='bk-trip'><button class='on' data-v='one' type='button'>One way</button><button data-v='ret' type='button'>Return</button></div></div>
 <div class='bk-row'>
-<label>From<select id='bk-from'><option selected="selected" value='COK'>Kochi (COK)</option><option value='TRV'>Thiruvananthapuram (TRV)</option><option value='CCJ'>Kozhikode (CCJ)</option><option value='CNN'>Kannur (CNN)</option><option value='DXB'>Dubai (DXB)</option><option value='AUH'>Abu Dhabi (AUH)</option><option value='SHJ'>Sharjah (SHJ)</option><option value='DOH'>Doha (DOH)</option><option value='MCT'>Muscat (MCT)</option><option value='BAH'>Bahrain (BAH)</option><option value='KWI'>Kuwait (KWI)</option><option value='RUH'>Riyadh (RUH)</option><option value='JED'>Jeddah (JED)</option><option value='DMM'>Dammam (DMM)</option><option value='BLR'>Bengaluru (BLR)</option><option value='BOM'>Mumbai (BOM)</option><option value='DEL'>Delhi (DEL)</option><option value='MAA'>Chennai (MAA)</option><option value='HYD'>Hyderabad (HYD)</option><option value='SIN'>Singapore (SIN)</option><option value='KUL'>Kuala Lumpur (KUL)</option><option value='LHR'>London (LHR)</option></select></label>
+<label class='bk-ac'>From<input autocomplete='off' class='bk-q' data-for='bk-from' id='bk-from-q' placeholder='City or airport' spellcheck='false' type='text' value='Kochi (COK)'/><input id='bk-from' type='hidden' value='COK'/><span class='bk-sug' role='listbox'/></label>
 <button aria-label='Swap from and to' class='bk-swap' id='bk-swap' type='button'>&#8646;</button>
-<label>To<select id='bk-to'><option value='COK'>Kochi (COK)</option><option value='TRV'>Thiruvananthapuram (TRV)</option><option value='CCJ'>Kozhikode (CCJ)</option><option value='CNN'>Kannur (CNN)</option><option selected="selected" value='DXB'>Dubai (DXB)</option><option value='AUH'>Abu Dhabi (AUH)</option><option value='SHJ'>Sharjah (SHJ)</option><option value='DOH'>Doha (DOH)</option><option value='MCT'>Muscat (MCT)</option><option value='BAH'>Bahrain (BAH)</option><option value='KWI'>Kuwait (KWI)</option><option value='RUH'>Riyadh (RUH)</option><option value='JED'>Jeddah (JED)</option><option value='DMM'>Dammam (DMM)</option><option value='BLR'>Bengaluru (BLR)</option><option value='BOM'>Mumbai (BOM)</option><option value='DEL'>Delhi (DEL)</option><option value='MAA'>Chennai (MAA)</option><option value='HYD'>Hyderabad (HYD)</option><option value='SIN'>Singapore (SIN)</option><option value='KUL'>Kuala Lumpur (KUL)</option><option value='LHR'>London (LHR)</option></select></label>
+<label class='bk-ac'>To<input autocomplete='off' class='bk-q' data-for='bk-to' id='bk-to-q' placeholder='City or airport' spellcheck='false' type='text' value='Dubai (DXB)'/><input id='bk-to' type='hidden' value='DXB'/><span class='bk-sug' role='listbox'/></label>
 <label>Depart<input id='bk-d1' type='date'/></label>
 <label class='off' id='bk-d2w'>Return<input disabled='disabled' id='bk-d2' type='date'/></label>
 <label class='bk-pax'>Travellers<select id='bk-pax'><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
 <button class='bk-go main' data-s='g' type='button'>Search</button>
 </div>
-<div class='bk-foot'><span class='bk-err' id='bk-err'/><span>Results open on Google Flights</span></div>
+<div class='bk-foot'><span class='bk-err' id='bk-err'/><span>Results open on Google Flights · Airport list: mwgg/Airports (MIT)</span></div>
 </div>
 <div class='slider' id='slider' aria-label='Top 10 latest news'><div class='slides' id='slides'/><button aria-label='Previous' class='nav prev' type='button'>&#8249;</button><button aria-label='Next' class='nav next' type='button'>&#8250;</button><div class='dots' id='dots'/></div>
 <h2 class='sec-title'>Latest news</h2>
@@ -694,11 +702,38 @@ h1,h2,h3{margin:0;line-height:1.35}
     bk.querySelectorAll('#bk-trip button').forEach(function(b){b.addEventListener('click',function(){trip=b.getAttribute('data-v');
       bk.querySelectorAll('#bk-trip button').forEach(function(x){x.classList.toggle('on',x===b);});
       d2.disabled=trip==='one';$('bk-d2w').classList.toggle('off',trip==='one');});});
-    $('bk-swap').addEventListener('click',function(){var x=f.value;f.value=t.value;t.value=x;});
+    /* airport search: type a city, airport or code (7,900+ airports) */
+    var AP=null,apLoading=null;
+    function loadAP(){if(AP)return Promise.resolve(AP);if(!apLoading)apLoading=fetch('https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@main/data/airports.json').then(function(r){return r.json();}).then(function(j){AP=j;return j;});return apLoading;}
+    var TOP=['COK','TRV','CCJ','CNN','DXB','AUH','SHJ','DOH','MCT','BAH','KWI','RUH','JED','DMM','BLR','BOM','DEL','MAA','HYD','SIN','KUL','LHR'];
+    function norm(x){return (x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+    function find(q){q=norm(q).trim();if(!q){return TOP.map(function(c){return AP.filter(function(a){return a[0]===c;})[0];}).filter(Boolean);}
+      var out=[];AP.forEach(function(a){var c=a[0].toLowerCase(),city=norm(a[1]),nm=norm(a[2]),sc=-1;
+        if(c===q)sc=100;else if(city.indexOf(q)===0)sc=60;else if(nm.indexOf(q)===0)sc=50;else if(city.indexOf(q)>0)sc=30;else if(nm.indexOf(q)>0)sc=20;
+        if(sc>=0){if(TOP.indexOf(a[0])>-1)sc+=15;if(/international/i.test(a[2]))sc+=5;out.push([sc,a]);}});
+      return out.sort(function(x,y){return y[0]-x[0];}).slice(0,8).map(function(x){return x[1];});}
+    bk.querySelectorAll('.bk-q').forEach(function(q){
+      var hid=$(q.getAttribute('data-for')),box=q.parentNode.querySelector('.bk-sug'),items=[],act=-1;
+      function show(){loadAP().then(function(){items=find(q.value===hid._txt?'':q.value);act=-1;
+        box.innerHTML=items.map(function(a,i){return '<span class="bk-opt" data-i="'+i+'"><b>'+esc(a[1])+'</b> ('+esc(a[0])+')<small>'+esc(a[2])+', '+esc(a[3])+'</small></span>';}).join('')||'<span class="bk-none">No airport found</span>';
+        box.classList.add('open');});}
+      function pick(i){var a=items[i];if(!a)return;hid.value=a[0];q.value=a[1]+' ('+a[0]+')';hid._txt=q.value;box.classList.remove('open');er.textContent='';}
+      hid._txt=q.value;
+      q.addEventListener('focus',function(){q.select();show();});
+      q.addEventListener('input',function(){hid.value='';show();});
+      q.addEventListener('keydown',function(e){if(!box.classList.contains('open'))return;
+        if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();act=Math.max(0,Math.min(items.length-1,act+(e.key==='ArrowDown'?1:-1)));
+          box.querySelectorAll('.bk-opt').forEach(function(o,i){o.classList.toggle('on',i===act);});}
+        else if(e.key==='Enter'){e.preventDefault();pick(act<0?0:act);}else if(e.key==='Escape'){box.classList.remove('open');}});
+      box.addEventListener('mousedown',function(e){var o=e.target.closest('.bk-opt');if(o){e.preventDefault();pick(+o.getAttribute('data-i'));}});
+      q.addEventListener('blur',function(){setTimeout(function(){box.classList.remove('open');if(!hid.value&&items.length&&q.value.trim())pick(0);},150);});
+    });
+    $('bk-swap').addEventListener('click',function(){var x=f.value;f.value=t.value;t.value=x;var fq=$('bk-from-q'),tq=$('bk-to-q'),y=fq.value;fq.value=tq.value;tq.value=y;});
     [f,t,d1,d2].forEach(function(el){el.addEventListener('input',function(){er.textContent='';});});
     function ymd(s){return s.slice(2,4)+s.slice(5,7)+s.slice(8,10);}
     function dmy(s){return s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);}
     bk.querySelectorAll('.bk-go').forEach(function(b){b.addEventListener('click',function(){
+      if(!/^[A-Z]{3}$/.test(f.value)||!/^[A-Z]{3}$/.test(t.value)){er.textContent='Pick the From and To airports from the list';return;}
       if(f.value===t.value){er.textContent='Pick a different destination';return;}
       if(!d1.value){er.textContent='Pick a departure date';return;}
       if(trip==='ret'&&(!d2.value||d2.value<d1.value)){er.textContent='Return date must be after departure';return;}

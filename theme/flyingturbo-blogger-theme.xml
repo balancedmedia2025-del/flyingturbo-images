@@ -765,6 +765,6 @@ h1,h2,h3{margin:0;line-height:1.35}
     window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');});
 })();
 //]]></script>
-<script defer='defer' src='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@6c04f62/xmas/xmas.js'/>
+<script defer='defer' src='https://cdn.jsdelivr.net/gh/balancedmedia2025-del/flyingturbo-images@3b1cdda/xmas/newyear.js'/>
 </body>
 </html>

@@ -1,7 +1,18 @@
-/* Flying Turbo Christmas effect: 20 Dec to 1 Jan only */
+/* Flying Turbo Christmas effect 20-31 Dec; New Year strip 1-7 Jan */
 (function(){
   var d=new Date(),m=d.getMonth(),day=d.getDate();
-  if(!((m===11&&day>=20)||(m===0&&day<2)))return;
+  var ny=(m===0&&day<=7), xm=(m===11&&day>=20);
+  if(!ny&&!xm)return;
+  if(ny){ /* 1-7 Jan: New Year greeting strip only */
+    try{if(sessionStorage.getItem('ftNyOff'))return;
+      var ns=document.createElement('style');ns.textContent="#ft-ny{background:linear-gradient(90deg,#0b2a5b,#1565c0,#0b2a5b);color:#fff;text-align:center;font:600 13px/1.2 Inter,system-ui,sans-serif;padding:7px 36px;position:relative;letter-spacing:.2px}#ft-ny b{color:#ffd76a}#ft-ny button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:16px;cursor:pointer;padding:4px 8px}";document.head.appendChild(ns);
+      var n=document.createElement('div');n.id='ft-ny';n.className='notranslate';
+      n.innerHTML='🎉 <b>Happy New Year '+d.getFullYear()+'</b> from Flying Turbo ✈️<button aria-label="Close">×</button>';
+      document.body.insertBefore(n,document.body.firstChild);
+      n.querySelector('button').onclick=function(){n.remove();try{sessionStorage.setItem('ftNyOff','1')}catch(e){}};
+    }catch(e){}
+    return;
+  }
   var st=document.createElement('style');st.textContent="#ft-hat{position:absolute;left:24px;top:-16px;width:38px;height:30px;transform:rotate(12deg);pointer-events:none;z-index:2}#ft-tree{height:44px;width:34px;flex:none;overflow:visible;pointer-events:none}#ft-tree .l{animation:fttw 1.6s infinite ease-in-out}#ft-tree .l:nth-child(3n){animation-delay:.5s}#ft-tree .l:nth-child(3n+1){animation-delay:1s}#ft-tree .st{filter:drop-shadow(0 0 4px #ffd76a);animation:ftst 2s infinite ease-in-out}@keyframes fttw{0%,100%{opacity:1}50%{opacity:.25}}@keyframes ftst{0%,100%{opacity:1}50%{opacity:.7}}@media (max-width:600px){#ft-hat{top:-12px;width:28px;height:22px}#ft-tree{height:32px;width:25px}}#ft-sleigh{position:fixed;top:140px;left:0;width:380px;height:136px;pointer-events:none;z-index:9997;transform:translateX(-440px);filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}#ft-sleigh.fly{animation:ftfly 16s linear infinite}@keyframes ftfly{0%{transform:translate(-440px,10px)}25%{transform:translate(25vw,-6px)}50%{transform:translate(50vw,8px)}75%{transform:translate(75vw,-6px)}100%{transform:translate(calc(100vw + 40px),4px)}}@media (max-width:600px){#ft-sleigh{top:112px;width:230px;height:82px}}#ft-snow{position:fixed;inset:0;pointer-events:none;z-index:9998}#ft-xmas{background:linear-gradient(90deg,#8b0d12,#d7141a,#8b0d12);color:#fff;text-align:center;font:600 13px/1.2 Inter,system-ui,sans-serif;padding:7px 36px;position:relative;letter-spacing:.2px}#ft-xmas b{color:#ffd76a}#ft-xmas button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;font-size:16px;cursor:pointer;padding:4px 8px}";document.head.appendChild(st);
   try{if(!sessionStorage.getItem('ftXmasOff')){
     var r=document.createElement('div');r.id='ft-xmas';r.className='notranslate';
